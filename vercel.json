@@ -8,7 +8,6 @@
     },
     "frontend": {
       "root": "front",
-      "framework": null,
       "buildCommand": "true",
       "outputDirectory": "."
     }
