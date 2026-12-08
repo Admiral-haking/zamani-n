@@ -1,43 +1,91 @@
-# Local tooling / sandbox
-.npm-cache/
-.pip-cache/
-.tmp/
+# Django
 *.log
-
-# Python / Django
+*.pot
+*.pyc
 __pycache__/
-*.py[cod]
-*.sqlite3
+local_settings.py
 db.sqlite3
-.env
-.env.*
-!.env.example
-!*.example
-venv/
-.venv/
-backend/venv/
-backend/.venv/
-backend/staticfiles/
-backend/media/
-.pytest_cache/
-.coverage
+db.sqlite3-journal
+media
+staticfiles/
+
+# Django.Python Stack
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
 htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
 
-# Node / frontend
-node_modules/
-frontend/dist/
-frontend/.env.local
-frontend/.vercel/
-.vercel/
-tools/node_modules/
+# Translations
+*.mo
 
-# OS / editor
-.DS_Store
-Thumbs.db
+# Environments
+.env
+.venv
+.venv*/
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# PyCharm
 .idea/
-.vscode/
-*.swp
 
-# QA debug captures (keep the numbered final screenshots)
-docs/screenshots/debug-*
-docs/screenshots/99-failure-state.png
+# Local runtime data and archived copies
+backups/
+database/backup/
+backend/logs/
+backend/media/
+*.sqlite3
+*.sql
+*.bak*
+*/.git-source-history/

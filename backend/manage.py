@@ -5,7 +5,15 @@ import sys
 
 
 def main():
-    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "zamaniburger_backend.settings")
+    """Run administrative tasks."""
+    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')
+    try:
+        import re
+        import django.utils.cache
+        if not hasattr(django.utils.cache, 'cc_delim_re'):
+            django.utils.cache.cc_delim_re = re.compile(r"\s*,\s*")
+    except Exception:
+        pass
     try:
         from django.core.management import execute_from_command_line
     except ImportError as exc:
@@ -17,5 +25,5 @@ def main():
     execute_from_command_line(sys.argv)
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()

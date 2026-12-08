@@ -1,0 +1,209 @@
+/* ==========================================================
+   ZAMANI — یکسان‌سازی تم تیره فیلترها
+   پس‌زمینه مشکی، متن روشن و حاشیه طلایی کم‌رنگ
+   ========================================================== */
+
+:root {
+    --filter-bg: #07070a;
+    --filter-bg-hover: #101016;
+    --filter-text: #f4f4f5;
+    --filter-muted: rgba(244, 244, 245, 0.55);
+    --filter-border: rgba(212, 160, 23, 0.32);
+    --filter-focus: #d4a017;
+}
+
+/* نوارهای فیلتر */
+.filter-section,
+.invoice-filter-section,
+.cheque-filter-section,
+.ticket-filter-section,
+.wallet-history-filter,
+.report-filter-section,
+.report-advanced-filter,
+.checks-filters,
+.customer-search {
+    background-color: var(--filter-bg) !important;
+    border-color: var(--filter-border) !important;
+}
+
+.filter-section label,
+.invoice-filter-section label,
+.cheque-filter-section label,
+.ticket-filter-section label,
+.wallet-history-filter label,
+.report-filter-section label,
+.report-advanced-filter label,
+.checks-filters label {
+    color: var(--filter-text) !important;
+}
+
+/* تمام کنترل‌های فیلتر و تاریخ */
+.filter-section select,
+.filter-section input[type="text"],
+.filter-section input[type="date"],
+.filter-section input[type="number"],
+.filter-section input[type="search"],
+.invoice-filter-section select,
+.invoice-filter-section input,
+.cheque-filter-section select,
+.cheque-filter-section input,
+.ticket-filter-section select,
+.ticket-filter-section input,
+.wallet-history-filter select,
+.wallet-history-filter input,
+.report-filter-section select,
+.report-filter-section input,
+.report-advanced-filter select,
+.report-advanced-filter input,
+.checks-filters select,
+.checks-filters input,
+.customer-search input,
+.panel-content select,
+.panel-content input[type="date"],
+#incomeFilterSelect,
+#transactionFilterSelect,
+#chartPeriodFilter,
+#financialChartFilter,
+#walletHistoryPeriod,
+#walletFilterFrom,
+#walletFilterTo,
+#customerOrdersStatusFilter,
+#publicRegStatusFilter,
+#dailyTicketsStatusFilter,
+#inventoryUnitFilter,
+#inventoryType,
+#inventoryProduct,
+#inventoryUnit,
+#distProdPriceSelect,
+#distProdPriceValue,
+#ticketStatusFilter,
+#ticketSenderFilter,
+#ticketTypeFilter,
+#ticketFromDate,
+#ticketToDate,
+#notifFilter,
+#invoiceStatusFilter,
+#financialPeriodFilter,
+#filterDateFrom,
+#filterDateTo,
+#chequeStatusFilter,
+#returnProductFilter,
+#returnProductSelect,
+#ledgerFromDate,
+#ledgerToDate,
+#purchaseFromDate,
+#purchaseToDate,
+#purchaseFromDateFilter,
+#purchaseToDateFilter,
+#saleFromDate,
+#saleToDate,
+#customerBalanceFromDate,
+#customerBalanceToDate,
+#companyBalanceFromDate,
+#companyBalanceToDate,
+#itemsFromDate,
+#itemsToDate,
+#invoicePersonFromDate,
+#invoicePersonToDate,
+#debtorFromDate,
+#debtorToDate,
+#reportFromDate,
+#reportToDate,
+#reportProductFilter,
+#reportSaleType,
+#financialFrom,
+#financialTo,
+.search-box,
+.mobile-search-box {
+    background-color: var(--filter-bg) !important;
+    color: var(--filter-text) !important;
+    border: 1px solid var(--filter-border) !important;
+    color-scheme: dark !important;
+}
+
+/* گزینه‌های بازشونده */
+.filter-section select option,
+.invoice-filter-section select option,
+.cheque-filter-section select option,
+.ticket-filter-section select option,
+.wallet-history-filter select option,
+.report-filter-section select option,
+.report-advanced-filter select option,
+.checks-filters select option,
+.panel-content select option,
+#incomeFilterSelect option,
+#transactionFilterSelect option,
+#chartPeriodFilter option,
+#financialChartFilter option,
+#walletHistoryPeriod option,
+#customerOrdersStatusFilter option,
+#publicRegStatusFilter option,
+#dailyTicketsStatusFilter option,
+#inventoryUnitFilter option,
+#inventoryType option,
+#inventoryProduct option,
+#inventoryUnit option,
+#distProdPriceSelect option,
+#ticketStatusFilter option,
+#ticketSenderFilter option,
+#ticketTypeFilter option,
+#notifFilter option,
+#invoiceStatusFilter option,
+#financialPeriodFilter option,
+#chequeStatusFilter option,
+#returnProductSelect option,
+#reportProductFilter option,
+#reportSaleType option {
+    background-color: var(--filter-bg) !important;
+    color: var(--filter-text) !important;
+}
+
+/* حالت فوکوس */
+.filter-section select:focus,
+.filter-section input:focus,
+.invoice-filter-section select:focus,
+.invoice-filter-section input:focus,
+.cheque-filter-section select:focus,
+.cheque-filter-section input:focus,
+.ticket-filter-section select:focus,
+.ticket-filter-section input:focus,
+.wallet-history-filter select:focus,
+.wallet-history-filter input:focus,
+.report-filter-section select:focus,
+.report-filter-section input:focus,
+.report-advanced-filter select:focus,
+.report-advanced-filter input:focus,
+.checks-filters select:focus,
+.checks-filters input:focus,
+.customer-search input:focus,
+.panel-content select:focus,
+.panel-content input[type="date"]:focus,
+.search-box:focus,
+.mobile-search-box:focus {
+    outline: none !important;
+    border-color: var(--filter-focus) !important;
+    box-shadow: 0 0 0 2px rgba(212, 160, 23, 0.15) !important;
+    background-color: var(--filter-bg-hover) !important;
+}
+
+/* placeholder */
+.filter-section input::placeholder,
+.invoice-filter-section input::placeholder,
+.cheque-filter-section input::placeholder,
+.ticket-filter-section input::placeholder,
+.wallet-history-filter input::placeholder,
+.report-filter-section input::placeholder,
+.report-advanced-filter input::placeholder,
+.checks-filters input::placeholder,
+.customer-search input::placeholder,
+.panel-content input[type="date"]::placeholder,
+.search-box::placeholder,
+.mobile-search-box::placeholder {
+    color: var(--filter-muted) !important;
+}
+
+/* آیکون تقویم ورودی‌های تاریخ */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1) brightness(0.9);
+    cursor: pointer;
+}

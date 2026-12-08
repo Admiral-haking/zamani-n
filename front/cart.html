@@ -1,0 +1,3241 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>سبد خرید | Zamani Burger</title>
+    
+    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+    <link href="vendor/vazir/font-face.css" rel="stylesheet" type="text/css" />
+    
+    <style>
+        /* ===== تمام استایل‌های صفحه سبد خرید ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazir', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --charcoal-light: #2a2a2a;
+            --charcoal-dark: #1a1a1a;
+            --mustard-yellow: #D4A017;
+            --mustard-yellow-light: #e6b31e;
+            --text-light: #f0f0f0;
+            --text-gray: #c0c0c0;
+            --price-old-color: #888;
+            --price-new-color: #D4A017;
+            --bg-primary: #0f0f1a;
+            --bg-secondary: #1a1a2e;
+            --bg-card: rgba(26, 26, 46, 0.85);
+            --gold-gradient: linear-gradient(135deg, #D4A017, #F5C542, #D4A017);
+            --glass-effect: rgba(255, 255, 255, 0.05);
+            --border-glow: rgba(212, 160, 23, 0.3);
+            --wishlist-red: #e74c3c;
+            --package-gold: #c9a03d;
+            --cartoon-orange: #e67e22;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 50%, #0f0f1a 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            font-family: 'Vazir', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(212, 160, 23, 0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(212, 160, 23, 0.03) 0%, transparent 40%),
+                radial-gradient(ellipse at 50% 80%, rgba(212, 160, 23, 0.04) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ===== هدر ===== */
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: rgba(15, 15, 26, 0.95);
+            border-radius: 16px;
+            border: 1px solid rgba(212, 160, 23, 0.2);
+            backdrop-filter: blur(20px);
+            margin-bottom: 30px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .cart-header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--mustard-yellow);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 30px;
+            background: rgba(212, 160, 23, 0.1);
+            border: 1px solid rgba(212, 160, 23, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            background: var(--mustard-yellow);
+            color: var(--charcoal-dark);
+            transform: translateX(5px);
+        }
+
+        .cart-header-title {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #FFF8E7, #F5C542, #D4A017);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .cart-header-title i {
+            color: var(--mustard-yellow);
+            background: rgba(212, 160, 23, 0.15);
+            padding: 10px;
+            border-radius: 50%;
+            font-size: 20px;
+        }
+
+        .cart-header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .cart-item-count {
+            background: rgba(212, 160, 23, 0.15);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: var(--text-gray);
+            border: 1px solid rgba(212, 160, 23, 0.2);
+        }
+
+        .cart-item-count span {
+            color: var(--mustard-yellow);
+            font-weight: 700;
+        }
+
+        /* ===== محتوای اصلی ===== */
+        .cart-main {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 992px) {
+            .cart-main {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== لیست محصولات ===== */
+        .cart-items-section {
+            background: rgba(26, 26, 46, 0.6);
+            border-radius: 20px;
+            border: 1px solid rgba(212, 160, 23, 0.15);
+            padding: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .cart-items-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(212, 160, 23, 0.15);
+            margin-bottom: 20px;
+        }
+
+        .cart-items-header h2 {
+            font-size: 20px;
+            color: var(--mustard-yellow);
+        }
+
+        .clear-cart-btn {
+            background: rgba(231, 76, 60, 0.15);
+            border: 1px solid rgba(231, 76, 60, 0.3);
+            color: #e74c3c;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .clear-cart-btn:hover {
+            background: #e74c3c;
+            color: white;
+            transform: scale(1.02);
+        }
+
+        /* ===== آیتم سبد خرید ===== */
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 16px;
+            background: rgba(15, 15, 26, 0.6);
+            border-radius: 14px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(212, 160, 23, 0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            animation: slideIn 0.3s ease forwards;
+        }
+
+        .cart-item:hover {
+            border-color: rgba(212, 160, 23, 0.3);
+            background: rgba(15, 15, 26, 0.8);
+            transform: translateX(-5px);
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cart-item-image {
+            width: 90px;
+            height: 90px;
+            border-radius: 12px;
+            overflow: hidden;
+            flex-shrink: 0;
+            border: 2px solid rgba(212, 160, 23, 0.2);
+        }
+
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--mustard-yellow);
+            margin-bottom: 4px;
+        }
+
+        .cart-item-type {
+            font-size: 12px;
+            color: var(--text-gray);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cart-item-type .type-badge {
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .type-badge.package {
+            background: rgba(201, 160, 61, 0.2);
+            color: var(--package-gold);
+            border: 1px solid rgba(201, 160, 61, 0.3);
+        }
+
+        .type-badge.cartoon {
+            background: rgba(230, 126, 34, 0.2);
+            color: var(--cartoon-orange);
+            border: 1px solid rgba(230, 126, 34, 0.3);
+        }
+
+        .cart-item-price {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--price-new-color);
+        }
+
+        .cart-item-price .old {
+            font-size: 12px;
+            color: var(--price-old-color);
+            text-decoration: line-through;
+            margin-left: 8px;
+            font-weight: 400;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .qty-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 40px;
+            padding: 4px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .qty-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--mustard-yellow), var(--mustard-yellow-light));
+            color: var(--charcoal-dark);
+            border: none;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .qty-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 15px rgba(212, 160, 23, 0.4);
+        }
+
+        .qty-btn:active {
+            transform: scale(0.95);
+        }
+
+        .qty-value {
+            font-size: 17px;
+            font-weight: bold;
+            color: var(--text-light);
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .cart-item-delete {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(231, 76, 60, 0.15);
+            border: 1px solid rgba(231, 76, 60, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #e74c3c;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .cart-item-delete:hover {
+            background: #e74c3c;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .cart-item-subtotal {
+            font-size: 14px;
+            color: var(--text-gray);
+            text-align: left;
+            min-width: 100px;
+        }
+
+        .cart-item-subtotal strong {
+            color: var(--mustard-yellow);
+            font-size: 16px;
+        }
+
+        /* ===== خالی بودن سبد ===== */
+        .cart-empty {
+            text-align: center;
+            padding: 80px 20px;
+            color: var(--text-gray);
+        }
+
+        .cart-empty i {
+            font-size: 80px;
+            color: var(--mustard-yellow);
+            margin-bottom: 25px;
+            display: block;
+            opacity: 0.5;
+            animation: floatCart 3s ease-in-out infinite;
+        }
+
+        @keyframes floatCart {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .cart-empty h3 {
+            font-size: 24px;
+            color: var(--mustard-yellow);
+            margin-bottom: 10px;
+        }
+
+        .cart-empty p {
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        .cart-empty .shop-btn {
+            display: inline-block;
+            padding: 12px 35px;
+            background: linear-gradient(135deg, var(--mustard-yellow), var(--mustard-yellow-light));
+            color: var(--charcoal-dark);
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .cart-empty .shop-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212, 160, 23, 0.4);
+        }
+
+        /* ===== سایدبار خلاصه ===== */
+        .cart-summary {
+            position: sticky;
+            top: 100px;
+            align-self: start;
+        }
+
+        .summary-card {
+            background: rgba(26, 26, 46, 0.7);
+            border-radius: 20px;
+            border: 1px solid rgba(212, 160, 23, 0.2);
+            padding: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .summary-title {
+            font-size: 20px;
+            color: var(--mustard-yellow);
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(212, 160, 23, 0.15);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            font-size: 15px;
+            color: var(--text-gray);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .summary-row.total {
+            border-bottom: none;
+            padding-top: 15px;
+            margin-top: 5px;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-light);
+            border-top: 2px solid rgba(212, 160, 23, 0.2);
+        }
+
+        .summary-row.total .summary-value {
+            color: var(--mustard-yellow);
+            font-size: 22px;
+        }
+
+        .summary-row .summary-label {
+            color: var(--text-gray);
+        }
+
+        .summary-row .summary-value {
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .summary-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--mustard-yellow), transparent);
+            margin: 10px 0;
+            opacity: 0.3;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--mustard-yellow), var(--mustard-yellow-light));
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--charcoal-dark);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .checkout-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(212, 160, 23, 0.4);
+        }
+
+        .checkout-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .checkout-btn i {
+            font-size: 18px;
+        }
+
+        /* ===== تخفیف ===== */
+        .discount-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* ===== روش پرداخت ===== */
+        .cart-payment-title {
+            color: var(--text-gray);
+            font-size: 13px;
+            margin: 0 0 10px;
+            text-align: center;
+        }
+        .cart-payment-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .cart-payment-accounts {
+            margin-top: 14px;
+            padding: 12px;
+            border: 1px solid rgba(212, 160, 23, 0.28);
+            border-radius: 14px;
+            background: rgba(212, 160, 23, 0.06);
+        }
+        .cart-payment-accounts .pay-account-title {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--mustard-yellow);
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .pay-account-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 0;
+            border-top: 1px dashed rgba(255, 255, 255, 0.08);
+        }
+        .pay-account-row:first-of-type { border-top: 0; }
+
+        /* ===== تسویه بخشی از حساب ===== */
+        .settlement-section {
+            margin-top: 18px;
+            padding: 16px;
+            border: 1px solid rgba(52, 152, 219, 0.3);
+            border-radius: 14px;
+            background: rgba(52, 152, 219, 0.06);
+        }
+        .settlement-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #3498db;
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .settlement-desc {
+            font-size: 12px;
+            color: var(--text-gray);
+            margin: 0 0 14px;
+            line-height: 1.7;
+        }
+        .settlement-summary {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+        }
+        .settle-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px 0;
+            font-size: 13px;
+        }
+        .settle-row.settle-total {
+            border-top: 1px dashed rgba(255, 255, 255, 0.15);
+            margin-top: 6px;
+            padding-top: 10px;
+            font-weight: 700;
+        }
+        .settle-label { color: var(--text-gray); }
+        .settle-value { color: #fff; font-weight: 600; }
+        .settle-total .settle-value { color: #3498db; font-size: 15px; }
+        .settlement-input-group { margin-bottom: 14px; }
+        .settlement-input-group label {
+            display: block;
+            font-size: 12px;
+            color: var(--text-gray);
+            margin-bottom: 6px;
+        }
+        .settlement-input-group input[type="number"] {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(0, 0, 0, 0.25);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 600;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .settlement-input-group input[type="number"]:focus {
+            border-color: #3498db;
+        }
+
+        /* ===== تقویم شمسی (چک) ===== */
+        .jdate-wrap { position: relative; display: block; width: 100%; }
+        .jdate-wrap .jdate-input {
+            width: 100%;
+            padding: 10px 38px 10px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(0, 0, 0, 0.25);
+            color: #fff;
+            font-size: 14px;
+            font-family: inherit;
+            cursor: pointer;
+            direction: rtl;
+        }
+        .jdate-wrap .jdate-input:focus { outline: none; border-color: #3498db; }
+        .jdate-wrap .jcal-icon {
+            cursor: pointer;
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 14px;
+            z-index: 2;
+            user-select: none;
+        }
+        .jcal-pop {
+            display: none;
+            position: absolute;
+            top: calc(100% + 6px);
+            right: 0;
+            z-index: 1200;
+            width: 260px;
+            max-width: calc(100vw - 40px);
+            background: #232323;
+            border: 1px solid rgba(212, 160, 23, 0.35);
+            border-radius: 12px;
+            padding: 10px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+        }
+        .jcal-pop.open { display: block; }
+        .jcal-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; gap: 6px; }
+        .jcal-title { color: var(--mustard-yellow); font-size: 13px; font-weight: 600; }
+        .jcal-nav button {
+            background: rgba(255, 255, 255, 0.06);
+            border: none;
+            color: #fff;
+            border-radius: 6px;
+            width: 28px; height: 28px;
+            cursor: pointer;
+            font-size: 16px;
+            line-height: 1;
+        }
+        .jcal-nav button:hover { background: rgba(212, 160, 23, 0.25); }
+        .jcal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+        .jcal-grid .jcal-head { text-align: center; color: var(--text-gray, #aaa); font-size: 11px; padding: 3px 0; }
+        .jcal-day {
+            background: rgba(255, 255, 255, 0.04);
+            border: none;
+            color: #fff;
+            border-radius: 6px;
+            height: 30px;
+            font-size: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .jcal-day:hover { background: rgba(212, 160, 23, 0.35); color: #fff; }
+        .jcal-day.today { background: var(--gold-gradient); color: var(--charcoal-dark); font-weight: 700; }
+        .jcal-title-btn { background: none; border: none; color: var(--mustard-yellow); font-size: 13px; font-weight: 700; cursor: pointer; padding: 0 4px; font-family: inherit; }
+        .jcal-title-btn:hover { text-decoration: underline; }
+        .jcal-years { display: none; grid-template-columns: repeat(4, 1fr); gap: 4px; max-height: 150px; overflow-y: auto; padding: 6px 0; margin-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+        .jcal-pop.show-years .jcal-years { display: grid; }
+        .jcal-pop.show-years .jcal-grid { display: none; }
+        .jcal-year { text-align: center; padding: 5px 0; border-radius: 6px; cursor: pointer; font-size: 12px; color: #ccc; }
+        .jcal-year:hover { background: rgba(212,160,23,0.15); color: var(--mustard-yellow); }
+        .jcal-year.active { background: rgba(212,160,23,0.25); color: var(--mustard-yellow); font-weight: 700; }
+        .jcal-years::-webkit-scrollbar { width: 3px; }
+        .jcal-years::-webkit-scrollbar-thumb { background: var(--mustard-yellow); border-radius: 3px; }
+        .settlement-error {
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 5px;
+            min-height: 16px;
+        }
+        .settlement-receipt-group { margin-top: 10px; }
+
+        .pay-account-main {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            min-width: 0;
+        }
+        .pay-account-label {
+            color: var(--text-gray);
+            font-size: 11px;
+        }
+        .pay-account-value {
+            color: var(--text-light);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            word-break: break-all;
+        }
+        .pay-account-owner {
+            color: var(--text-gray);
+            font-size: 11px;
+        }
+        .pay-copy-btn {
+            flex: 0 0 auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 7px 10px;
+            border-radius: 9px;
+            border: 1px solid rgba(212, 160, 23, 0.4);
+            background: rgba(212, 160, 23, 0.12);
+            color: var(--mustard-yellow);
+            font-family: inherit;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .pay-copy-btn:hover { background: rgba(212, 160, 23, 0.25); }
+        .pay-copy-btn.copied {
+            color: #2ecc71;
+            border-color: rgba(46, 204, 113, 0.5);
+            background: rgba(46, 204, 113, 0.12);
+        }
+        .cart-pay-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: center;
+            padding: 10px 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            color: var(--text-light);
+            font-size: 13px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.25s ease;
+        }
+        .cart-pay-option i {
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+        .cart-pay-option:hover {
+            border-color: rgba(212, 160, 23, 0.5);
+        }
+        .cart-pay-option.selected {
+            border-color: var(--mustard-yellow);
+            background: rgba(212, 160, 23, 0.14);
+            color: var(--mustard-yellow);
+            box-shadow: 0 0 0 1px var(--mustard-yellow) inset;
+        }
+        .cart-pay-option.selected i {
+            color: var(--mustard-yellow);
+        }
+
+        /* ===== بارگذاری رسید ===== */
+        .receipt-upload-section {
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px dashed rgba(212, 160, 23, 0.25);
+        }
+        .receipt-dropzone {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 20px 14px;
+            border: 2px dashed rgba(212, 160, 23, 0.4);
+            border-radius: 14px;
+            background: rgba(212, 160, 23, 0.06);
+            color: var(--text-gray);
+            font-size: 13px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .receipt-dropzone:hover {
+            border-color: var(--mustard-yellow);
+            background: rgba(212, 160, 23, 0.12);
+        }
+        .receipt-dropzone i {
+            font-size: 26px;
+            color: var(--mustard-yellow);
+        }
+        .receipt-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .receipt-chip {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            max-width: 100%;
+            padding: 6px 10px;
+            background: rgba(46, 204, 113, 0.12);
+            border: 1px solid rgba(46, 204, 113, 0.3);
+            border-radius: 20px;
+            font-size: 12px;
+            color: #2ecc71;
+        }
+        .receipt-chip span {
+            max-width: 150px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .receipt-chip button {
+            background: none;
+            border: none;
+            color: #e74c3c;
+            cursor: pointer;
+            font-size: 12px;
+            padding: 0;
+            line-height: 1;
+        }
+        .receipt-error {
+            margin-top: 8px;
+            font-size: 12px;
+            color: #e74c3c;
+            min-height: 16px;
+            text-align: center;
+        }
+        .summary-note {
+            margin-top: 8px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            text-align: center;
+            background: rgba(212, 160, 23, 0.1);
+            border: 1px solid rgba(212, 160, 23, 0.25);
+            color: var(--mustard-yellow);
+        }
+        .summary-value.shipping-free {
+            color: #2ecc71;
+            font-weight: 700;
+        }
+
+        .discount-input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .discount-input {
+            flex: 1;
+            padding: 10px 14px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            color: var(--text-light);
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .discount-input:focus {
+            border-color: var(--mustard-yellow);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .discount-input::placeholder {
+            color: var(--text-gray);
+            font-size: 12px;
+        }
+
+        .discount-apply-btn {
+            padding: 10px 20px;
+            background: var(--mustard-yellow);
+            border: none;
+            border-radius: 30px;
+            color: var(--charcoal-dark);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .discount-apply-btn:hover {
+            background: var(--mustard-yellow-light);
+            transform: scale(1.02);
+        }
+
+        .discount-message {
+            font-size: 12px;
+            margin-top: 8px;
+            text-align: center;
+            min-height: 20px;
+        }
+
+        .discount-message.success {
+            color: #2ecc71;
+        }
+
+        .discount-message.error {
+            color: #e74c3c;
+        }
+
+        /* ===== محصولات پیشنهادی ===== */
+        .suggested-products {
+            margin-top: 30px;
+        }
+
+        .suggested-title {
+            font-size: 18px;
+            color: var(--mustard-yellow);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .suggested-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .suggested-item {
+            background: rgba(15, 15, 26, 0.6);
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 160, 23, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .suggested-item:hover {
+            border-color: var(--mustard-yellow);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(212, 160, 23, 0.15);
+        }
+
+        .suggested-item img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+        }
+
+        .suggested-item-info {
+            padding: 12px;
+        }
+
+        .suggested-item-name {
+            font-size: 13px;
+            color: var(--mustard-yellow);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .suggested-item-price {
+            font-size: 14px;
+            color: var(--price-new-color);
+            font-weight: 700;
+        }
+
+        .suggested-add-btn {
+            margin-top: 8px;
+            padding: 6px 16px;
+            background: rgba(212, 160, 23, 0.15);
+            border: 1px solid rgba(212, 160, 23, 0.3);
+            border-radius: 30px;
+            color: var(--mustard-yellow);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .suggested-add-btn:hover {
+            background: var(--mustard-yellow);
+            color: var(--charcoal-dark);
+        }
+
+        /* ===== ریسپانسیو ===== */
+        @media (max-width: 768px) {
+            .container, .cart-main, .cart-items-section, .cart-summary, .summary-card, .summary-row, .suggested-products, .empty-cart {
+                max-width: 100%;
+                min-width: 0;
+            }
+            .summary-card, .cart-items-section, .payment-methods, .payment-details, .suggested-grid {
+                width: 100%;
+            }
+            #prevInvoicePayPanel, #cardPaymentDetails, #cardToCardInfo {
+                max-width: 100%;
+            }
+            .settlement-input-group input, .settlement-input-group select, #cardCurrentPayAmountInput, #payTrackingCode, #payAmount, #prevInvoicePayAmountInput, #prevInvoiceTrackingInput {
+                width: 100% !important;
+                max-width: 100%;
+                min-width: 0 !important;
+                box-sizing: border-box;
+            }
+            .summary-row, .discount-input-group, .upload-receipt-area, .payment-methods { flex-wrap: wrap; }
+            .discount-input-group { display: flex; gap: 8px; }
+            .discount-input-group input { flex: 1 1 160px; }
+            .discount-input-group button { flex: 1 1 120px; }
+            .payment-method-card { min-width: 0; }
+            body {
+                padding: 12px;
+            }
+
+            .cart-header {
+                flex-direction: column;
+                gap: 12px;
+                padding: 12px 16px;
+            }
+
+            .cart-header-title {
+                font-size: 20px;
+            }
+
+            .cart-header-title i {
+                font-size: 16px;
+                padding: 8px;
+            }
+
+            .cart-item-count {
+                font-size: 12px;
+                padding: 6px 12px;
+            }
+
+            .cart-main {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .cart-items-section {
+                padding: 16px;
+            }
+
+            .cart-item {
+                flex-wrap: wrap;
+                padding: 12px;
+                gap: 12px;
+            }
+
+            .cart-item-image {
+                width: 70px;
+                height: 70px;
+            }
+
+            .cart-item-name {
+                font-size: 15px;
+            }
+
+            .cart-item-info {
+                flex: 1 1 100%;
+                order: 2;
+            }
+
+            .cart-item-controls {
+                order: 3;
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .cart-item-subtotal {
+                min-width: auto;
+                text-align: center;
+                order: 4;
+                width: 100%;
+                padding-top: 8px;
+                border-top: 1px solid rgba(255, 255, 255, 0.05);
+            }
+
+            .cart-item-delete {
+                width: 34px;
+                height: 34px;
+                font-size: 14px;
+            }
+
+            .qty-btn {
+                width: 28px;
+                height: 28px;
+                font-size: 14px;
+            }
+
+            .qty-value {
+                font-size: 15px;
+                min-width: 24px;
+            }
+
+            .summary-card {
+                padding: 18px;
+            }
+
+            .suggested-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .cart-summary {
+                position: static;
+            }
+
+            .checkout-btn {
+                font-size: 16px;
+                padding: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .cart-item-image {
+                width: 60px;
+                height: 60px;
+            }
+
+            .cart-item-name {
+                font-size: 13px;
+            }
+
+            .cart-item-type {
+                font-size: 10px;
+            }
+
+            .cart-item-price {
+                font-size: 13px;
+            }
+
+            .suggested-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .suggested-item img {
+                height: 100px;
+            }
+
+            .discount-input-group {
+                flex-direction: column;
+            }
+
+            .discount-apply-btn {
+                padding: 10px;
+            }
+        }
+
+        /* ===== اسکرول بار ===== */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--mustard-yellow);
+            border-radius: 10px;
+        }
+
+        /* ===== اعلان ===== */
+        .toast-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 380px;
+            width: calc(100% - 60px);
+        }
+
+        .toast {
+            padding: 14px 20px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #1a1a2e, #0f0f1a);
+            border: 1px solid rgba(212, 160, 23, 0.2);
+            color: var(--text-light);
+            font-size: 14px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideInRight 0.4s ease forwards;
+            backdrop-filter: blur(10px);
+        }
+
+        .toast.success {
+            border-color: rgba(46, 204, 113, 0.3);
+        }
+        .toast.success i {
+            color: #2ecc71;
+        }
+        .toast.error {
+            border-color: rgba(231, 76, 60, 0.3);
+        }
+        .toast.error i {
+            color: #e74c3c;
+        }
+        .toast.info {
+            border-color: rgba(52, 152, 219, 0.3);
+        }
+        .toast.info i {
+            color: #3498db;
+        }
+
+        .toast i {
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .toast .toast-close {
+            margin-right: auto;
+            background: none;
+            border: none;
+            color: var(--text-gray);
+            cursor: pointer;
+            font-size: 16px;
+            padding: 0 5px;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .toast.removing {
+            animation: slideOutRight 0.3s ease forwards;
+        }
+
+        @keyframes slideOutRight {
+            from {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .toast-container {
+                bottom: 15px;
+                right: 15px;
+                width: calc(100% - 30px);
+                max-width: none;
+            }
+            .toast {
+                font-size: 12px;
+                padding: 10px 14px;
+            }
+            .toast i {
+                font-size: 16px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="css/dark-filters.css?v=1" />
+</head>
+<body>
+
+    <!-- ===== هدر ===== -->
+    <header class="cart-header">
+        <div class="cart-header-left">
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-right"></i>
+                بازگشت به فروشگاه
+            </a>
+            <div class="cart-header-title">
+                <i class="fas fa-shopping-cart"></i>
+                سبد خرید
+            </div>
+        </div>
+        <div class="cart-header-right">
+            <div class="cart-item-count">
+                <i class="fas fa-box"></i>
+                <span id="totalItemsCount">0</span> محصول
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== محتوای اصلی ===== -->
+    <main class="cart-main">
+        <!-- لیست محصولات -->
+        <section class="cart-items-section" id="cartItemsSection">
+            <div class="cart-items-header">
+                <h2><i class="fas fa-list"></i> محصولات شما</h2>
+                <button class="clear-cart-btn" id="clearCartBtn">
+                    <i class="fas fa-trash-alt"></i>
+                    خالی کردن سبد
+                </button>
+            </div>
+
+            <div id="cartItemsList">
+                <!-- آیتم‌ها توسط JS ساخته می‌شوند -->
+            </div>
+
+            <!-- محصولات پیشنهادی -->
+            <div class="suggested-products" id="suggestedProducts">
+                <div class="suggested-title">
+                    <i class="fas fa-star"></i>
+                    ممکن است به اینها هم علاقه داشته باشید
+                </div>
+                <div class="suggested-grid" id="suggestedGrid">
+                    <!-- توسط JS پر می‌شود -->
+                </div>
+            </div>
+        </section>
+
+        <!-- خلاصه سبد خرید -->
+        <aside class="cart-summary" id="cartSummary">
+            <div class="summary-card">
+                <div class="summary-title">
+                    <i class="fas fa-receipt"></i>
+                    خلاصه سفارش
+                </div>
+
+                <div class="summary-row">
+                    <span class="summary-label">تعداد محصولات</span>
+                    <span class="summary-value" id="summaryItems">0</span>
+                </div>
+
+                <div class="summary-row">
+                    <span class="summary-label">جمع کل</span>
+                    <span class="summary-value" id="summarySubtotal">۰ تومان</span>
+                </div>
+
+                <div class="summary-row" id="discountRow" style="display:none;">
+                    <span class="summary-label" style="color:#2ecc71;">تخفیف</span>
+                    <span class="summary-value" style="color:#2ecc71;" id="summaryDiscount">-۰ تومان</span>
+                </div>
+
+                <div class="summary-row" id="shippingRow">
+                    <span class="summary-label">هزینه ارسال</span>
+                    <span class="summary-value" id="summaryShipping">۰ تومان</span>
+                </div>
+                <div class="summary-note" id="freeShippingNote" style="display:none;">
+                    🎉 ارسال رایگان برای خرید بالای ۳٫۰۰۰٫۰۰۰ تومان
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-row total">
+                    <span class="summary-label">قابل پرداخت</span>
+                    <span class="summary-value" id="summaryTotal">۰ تومان</span>
+                </div>
+
+                <!-- کد تخفیف -->
+                <div class="discount-section">
+                    <div class="discount-input-group">
+                        <input type="text" class="discount-input" id="discountInput" placeholder="کد تخفیف را وارد کنید..." maxlength="50">
+                        <button class="discount-apply-btn" id="discountApplyBtn">اعمال</button>
+                    </div>
+                    <div class="discount-message" id="discountMessage"></div>
+                </div>
+
+                <div class="cart-payment-methods" id="cartPaymentMethods">
+                    <p class="cart-payment-title">روش پرداخت را انتخاب کنید</p>
+                    <div class="cart-payment-options">
+                        <button type="button" class="cart-pay-option selected" data-method="online"><i class="fas fa-wifi"></i><span>پرداخت آنلاین</span></button>
+                        <button type="button" class="cart-pay-option" data-method="card"><i class="fas fa-credit-card"></i><span>کارت به کارت</span></button>
+                        <button type="button" class="cart-pay-option" data-method="cash"><i class="fas fa-money-bill-wave"></i><span>پرداخت نقدی</span></button>
+                        <button type="button" class="cart-pay-option" data-method="cheque"><i class="fas fa-money-check-alt"></i><span>پرداخت چکی</span></button>
+                        <button type="button" class="cart-pay-option" data-method="balance"><i class="fas fa-wallet"></i><span>مانده حساب</span></button>
+                    </div>
+                    <div class="cart-payment-accounts" style="display:none;">
+                        <div class="pay-account-title"><i class="fas fa-university"></i> اطلاعات واریز جهت کارت به کارت</div>
+                        <p style="font-size:12px;color:var(--text-gray);margin:6px 0 12px;">لطفاً مبلغ فاکتور را به شماره‌های زیر واریز و رسید خود را بارگذاری نمایید.</p>
+                        <div class="pay-account-row">
+                            <div class="pay-account-main">
+                                <span class="pay-account-label">شماره کارت</span>
+                                <span class="pay-account-value" id="payCardNumber" dir="ltr">—</span>
+                                <span class="pay-account-owner" id="payCardOwner">در حال بارگذاری اطلاعات کارت...</span>
+                            </div>
+                            <button type="button" class="pay-copy-btn" data-copy-target="payCardNumber" title="کپی شماره کارت">
+                                <i class="far fa-copy"></i><span>کپی</span>
+                            </button>
+                        </div>
+                        <div class="pay-account-row">
+                            <div class="pay-account-main">
+                                <span class="pay-account-label">شماره شبا</span>
+                                <span class="pay-account-value" id="payShebaNumber" dir="ltr">—</span>
+                                <span class="pay-account-owner" id="payShebaOwner">در حال بارگذاری اطلاعات کارت...</span>
+                            </div>
+                            <button type="button" class="pay-copy-btn" data-copy-target="payShebaNumber" title="کپی شماره شبا">
+                                <i class="far fa-copy"></i><span>کپی</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="receipt-upload-section" id="receiptUploadSection" style="display:none;">
+                    <p class="cart-payment-title">رسید پرداخت <span style="color:#e74c3c;">(الزامی)</span></p>
+                    <label class="receipt-dropzone" for="receiptInput">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <span>برای بارگذاری رسید کلیک کنید<br><small style="opacity:0.7;">هر نوع فایلی (تصویر، PDF، صدا، Word و...)</small></span>
+                    </label>
+                    <input type="file" id="receiptInput" multiple hidden>
+                    <div class="receipt-preview" id="receiptPreview"></div>
+                    <div class="receipt-error" id="receiptError"></div>
+                </div>
+
+                <div class="receipt-upload-section" id="cardToCardSection" style="display:none;">
+                    <p class="cart-payment-title"><i class="fas fa-exchange-alt" style="margin-left:6px;"></i> پرداخت کارت به کارت</p>
+                    <p class="settlement-desc" style="margin-bottom:10px;">مانده حساب قبلی و خرید فعلی جداگانه مدیریت می‌شوند. پرداخت مانده فاکتور قبلی پس از تأیید بررسی‌کننده (منشی/پخش‌کننده مربوطه) از همان فاکتور کسر می‌شود.</p>
+
+                    <div class="settlement-summary" style="margin-bottom:12px;">
+                        <div class="settle-row">
+                            <span class="settle-label">مانده حساب قبلی (کل)</span>
+                            <span class="settle-value" id="cardPrevDebtTotal">۰ تومان</span>
+                        </div>
+                        <div class="settle-row">
+                            <span class="settle-label">مبلغ قابل پرداخت فعلی</span>
+                            <span class="settle-value" id="cardCurrentPurchase">۰ تومان</span>
+                        </div>
+                    </div>
+
+                    <div style="border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:12px;margin-bottom:12px;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+                            <strong style="font-size:13px;">پرداخت مانده حساب قبلی</strong>
+                            <button type="button" id="togglePrevInvoicePayBtn" class="btn btn-secondary" style="padding:8px 12px;font-size:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:#fff;border-radius:10px;cursor:pointer;">
+                                <i class="fas fa-file-invoice-dollar"></i> پرداخت مانده فاکتور
+                            </button>
+                        </div>
+                        <div id="prevInvoicePayPanel" style="display:none;margin-top:10px;">
+                            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;">
+                                <div class="settlement-input-group" style="flex:1;min-width:180px;margin:0;">
+                                    <label for="prevInvoiceNumberInput">شماره فاکتور</label>
+                                    <input type="text" id="prevInvoiceNumberInput" placeholder="مثلاً 123 یا TRK-..." dir="ltr">
+                                </div>
+                                <button type="button" id="lookupPrevInvoiceBtn" style="padding:10px 12px;font-size:12px;white-space:nowrap;border-radius:10px;border:1px solid rgba(212,160,23,0.35);background:rgba(212,160,23,0.12);color:#fff;cursor:pointer;">
+                                    <i class="fas fa-search"></i> بررسی فاکتور
+                                </button>
+                            </div>
+                            <div id="prevInvoiceLookupInfo" style="margin-top:8px;font-size:12px;color:var(--text-gray);"></div>
+                            <div id="prevInvoicePaymentFields" style="display:none;margin-top:10px;">
+                                <div style="margin-bottom:8px;font-size:12px;">مانده قابل پرداخت این فاکتور: <strong id="prevInvoiceRemainingLabel" style="color:var(--mustard-yellow);">۰ تومان</strong></div>
+                                <div class="settlement-input-group" style="margin-bottom:10px;">
+                                    <label for="prevInvoicePayAmountInput">مبلغ پرداخت (تومان)</label>
+                                    <input type="text" id="prevInvoicePayAmountInput" placeholder="مبلغ پرداختی برای این فاکتور" dir="ltr" inputmode="numeric" autocomplete="off" data-amount-input="1" />
+                                </div>
+                                <p class="cart-payment-title" style="margin-bottom:6px;">رسید پرداخت مانده فاکتور قبلی <span style="color:#e74c3c;">(الزامی)</span></p>
+                                <label class="receipt-dropzone" for="prevInvoiceReceiptInput">
+                                    <i class="fas fa-receipt"></i>
+                                    <span>برای بارگذاری رسید کلیک کنید<br><small style="opacity:0.7;">هر نوع فایلی</small></span>
+                                </label>
+                                <input type="file" id="prevInvoiceReceiptInput" multiple hidden>
+                                <div class="receipt-preview" id="prevInvoiceReceiptPreview"></div>
+                            </div>
+                            <div class="receipt-error" id="prevInvoiceError"></div>
+                        </div>
+                    </div>
+
+                    <div style="border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:12px;">
+                        <strong style="font-size:13px;display:block;margin-bottom:8px;">پرداخت خرید فعلی</strong>
+                        <div style="margin-bottom:8px;font-size:12px;color:var(--text-gray);">مبلغ قابل پرداخت فعلی: <strong id="cardCurrentPurchaseTotalLabel" style="color:var(--mustard-yellow);">۰ تومان</strong></div>
+                        <div class="settlement-input-group" style="margin-bottom:10px;">
+                            <label for="cardCurrentPayAmountInput">مبلغ پرداخت خرید فعلی (تومان)</label>
+                            <input type="text" id="cardCurrentPayAmountInput" placeholder="مبلغی که اکنون پرداخت می‌کنید" dir="ltr" inputmode="numeric" autocomplete="off" data-amount-input="1" />
+                            <p class="settlement-hint" id="cardCurrentPayHint" style="font-size:11px;color:var(--text-gray);margin-top:6px;">هر مبلغی از خرید فعلی باقی بماند، به‌عنوان مانده حساب همان فاکتور ثبت می‌شود (فقط برای خریدهای بالای ۳,۰۰۰,۰۰۰ تومان).</p>
+                        </div>
+                        <p class="cart-payment-title" style="margin-bottom:6px;">رسید پرداخت خرید فعلی <span id="cardCurrentReceiptRequiredMark" style="color:#e74c3c;">(الزامی)</span></p>
+                        <label class="receipt-dropzone" for="cardCurrentReceiptInput">
+                            <i class="fas fa-receipt"></i>
+                            <span>برای بارگذاری رسید خرید فعلی کلیک کنید<br><small style="opacity:0.7;">هر نوع فایلی (تصویر، PDF و...)</small></span>
+                        </label>
+                        <input type="file" id="cardCurrentReceiptInput" multiple hidden>
+                        <div class="receipt-preview" id="cardCurrentReceiptPreview"></div>
+                        <div class="receipt-error" id="cardCurrentPayError"></div>
+                    </div>
+                </div>
+
+                <div class="receipt-upload-section" id="chequeDetailsSection" style="display:none;">
+                    <p class="cart-payment-title">اطلاعات چک <span style="color:#e74c3c;">(الزامی)</span></p>
+                    <div class="settlement-input-group" style="margin-top:8px;">
+                        <label for="chequeRegisterDateDisplay">تاریخ ثبت چک (شمسی)</label>
+                        <div class="jdate-wrap">
+                            <input type="text" id="chequeRegisterDateDisplay" class="jdate-input" placeholder="انتخاب تاریخ ثبت چک" readonly autocomplete="off">
+                            <span class="jcal-icon" data-target="chequeRegisterDateDisplay" aria-hidden="true">📅</span>
+                            <div class="jcal-pop" data-pop-for="chequeRegisterDateDisplay"></div>
+                        </div>
+                        <input type="hidden" id="chequeRegisterDate" value="">
+                    </div>
+                    <div class="settlement-input-group" style="margin-top:10px;">
+                        <label for="chequeDueDateDisplay">تاریخ سررسید چک (شمسی)</label>
+                        <div class="jdate-wrap">
+                            <input type="text" id="chequeDueDateDisplay" class="jdate-input" placeholder="انتخاب تاریخ سررسید چک" readonly autocomplete="off">
+                            <span class="jcal-icon" data-target="chequeDueDateDisplay" aria-hidden="true">📅</span>
+                            <div class="jcal-pop" data-pop-for="chequeDueDateDisplay"></div>
+                        </div>
+                        <input type="hidden" id="chequeDueDate" value="">
+                    </div>
+                    <div class="receipt-error" id="chequeDatesError"></div>
+                </div>
+
+                <div class="settlement-section" id="balanceInfoSection" style="display:none;">
+                    <div class="settlement-header">
+                        <i class="fas fa-wallet"></i>
+                        <span>ثبت خرید به‌صورت مانده حساب</span>
+                    </div>
+                    <p class="settlement-desc">در این بخش مبلغ پرداخت وارد نمی‌شود و کل مبلغ خرید فعلی به‌صورت مانده حساب (بدهی) برای شما ثبت می‌شود. این امکان فقط برای خریدهای بالای ۳,۰۰۰,۰۰۰ تومان فعال است.</p>
+
+                    <div class="settlement-summary" id="balanceInfoSummary">
+                        <div class="settle-row">
+                            <span class="settle-label">مانده حساب قبلی</span>
+                            <span class="settle-value" id="balancePrevDebt">۰ تومان</span>
+                        </div>
+                        <div class="settle-row">
+                            <span class="settle-label">مبلغ قابل پرداخت فعلی</span>
+                            <span class="settle-value" id="balanceCurrentBuy">۰ تومان</span>
+                        </div>
+                        <div class="settle-row settle-total">
+                            <span class="settle-label">جمع پس از ثبت این خرید</span>
+                            <span class="settle-value" id="balanceGrandTotal">۰ تومان</span>
+                        </div>
+                    </div>
+                    <div class="receipt-error" id="balanceMethodError"></div>
+                </div>
+
+                <button class="checkout-btn" id="checkoutBtn">
+                    <i class="fas fa-credit-card"></i>
+                    ادامه فرآیند خرید
+                </button>
+            </div>
+        </aside>
+    </main>
+
+    <!-- ===== Toast Container ===== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="./js/amount-format.js"></script>
+    <script src="./js/product-map.js?v=2"></script>
+    <script>
+        (function() {
+            // ===== داده‌های محصولات (همانند صفحه اصلی) =====
+            const allProducts = [
+                { id: 1, name: "همبرگر ۱۰۰ گرمی ۹۰٪", oldPrice: "۱۸۹,۰۰۰", newPrice: "۱۲۹,۰۰۰", image: "./image/h8.jpg", category: "همبرگر 90%" },
+                { id: 7, name: "همبرگر 120 گرمی", oldPrice: "۲۴۹,۰۰۰", newPrice: "۱۸۹,۰۰۰", image: "./image/h9.jpg", category: "همبرگر 90%" },
+                { id: 2, name: "همبرگر 125 گرمی", oldPrice: "۲۴۹,۰۰۰", newPrice: "۱۸۹,۰۰۰", image: "./image/h9.jpg", category: "همبرگر 90%" },
+                { id: 3, name: "همبرگر 150 گرمی", oldPrice: "۱۹۹,۰۰۰", newPrice: "۱۵۹,۰۰۰", image: "./image/h10.jpg", category: "همبرگر 90%" },
+                { id: 4, name: "همبرگر 180 گرمی", oldPrice: "۳۲۹,۰۰۰", newPrice: "۲۴۹,۰۰۰", image: "./image/h11.jpg", category: "همبرگر 90%" },
+                { id: 5, name: "همبرگر ۱۰۰ گرمی ۶۰٪", oldPrice: "۲۲۹,۰۰۰", newPrice: "۱۶۹,۰۰۰", image: "./image/h7.jpg", category: "همبرگر 60%" },
+                { id: 6, name: "همبرگر 125 گرمی", oldPrice: "۱۴۹,۰۰۰", newPrice: "۹۹,۰۰۰", image: "./image/h6.jpg", category: "همبرگر 60%" },
+                { id: 101, name: "استیک 90 درصد", oldPrice: "۳۹۹,۰۰۰", newPrice: "۲۹۹,۰۰۰", image: "./image/stake90.jpg", category: "استیک" },
+                { id: 102, name: "استیک 60 درصد", oldPrice: "۲۶۹,۰۰۰", newPrice: "۱۸۹,۰۰۰", image: "./image/stake60.jpg", category: "استیک" },
+                { id: 103, name: "استیک ویژه", oldPrice: "۴۹۹,۰۰۰", newPrice: "۳۷۹,۰۰۰", image: "./image/stakel.jpeg", category: "استیک" }
+            ];
+
+            // ===== دریافت سبد خرید از localStorage =====
+            function getCart() {
+                try {
+                    return JSON.parse(localStorage.getItem('zamaniCart')) || [];
+                } catch {
+                    return [];
+                }
+            }
+
+            function saveCart(cart) {
+                localStorage.setItem('zamaniCart', JSON.stringify(cart));
+            }
+
+            // ===== ابزارهای قیمت =====
+            function parsePrice(priceStr) {
+                if (typeof priceStr === 'number') return priceStr;
+                const n = parseInt(String(priceStr == null ? '' : priceStr).replace(/,/g, ''), 10);
+                return isNaN(n) ? 0 : n;
+            }
+
+            function formatPrice(price) {
+                return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") + " تومان";
+            }
+
+            function toFaDigits(n) {
+                return String(n).replace(/\d/g, function(d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; });
+            }
+
+            // تعداد بسته داخل هر کارتن (برای نمایش «کارتنی (X بسته)»)
+            function getCartPack(item) {
+                const explicit = parseInt(item && item.packPerCarton, 10);
+                if (explicit && explicit > 0) return explicit;
+                if (window.ZamaniProductMap && window.ZamaniProductMap.ready()) {
+                    return ZamaniProductMap.packFor(item);
+                }
+                return 1;
+            }
+
+            function findProduct(id) {
+                return allProducts.find(p => p.id === id);
+            }
+
+            // ===== Toast =====
+            function showToast(message, type = 'info', duration = 3000) {
+                const container = document.getElementById('toastContainer');
+                const toast = document.createElement('div');
+                const icons = {
+                    success: 'fa-check-circle',
+                    error: 'fa-exclamation-circle',
+                    info: 'fa-info-circle'
+                };
+                toast.className = `toast ${type}`;
+                toast.innerHTML = `
+                    <i class="fas ${icons[type] || icons.info}"></i>
+                    <span>${message}</span>
+                    <button class="toast-close"><i class="fas fa-times"></i></button>
+                `;
+                container.appendChild(toast);
+                const closeBtn = toast.querySelector('.toast-close');
+                closeBtn.addEventListener('click', () => removeToast(toast));
+                setTimeout(() => removeToast(toast), duration);
+            }
+
+            function removeToast(toast) {
+                if (toast.classList.contains('removing')) return;
+                toast.classList.add('removing');
+                setTimeout(() => {
+                    if (toast.parentNode) toast.remove();
+                }, 300);
+            }
+
+            // ===== رندر سبد خرید =====
+            let currentCart = getCart();
+
+            function renderCart() {
+                const list = document.getElementById('cartItemsList');
+                const totalItemsSpan = document.getElementById('totalItemsCount');
+                const summaryItems = document.getElementById('summaryItems');
+                const summarySubtotal = document.getElementById('summarySubtotal');
+                const summaryTotal = document.getElementById('summaryTotal');
+                const summaryDiscount = document.getElementById('summaryDiscount');
+                const discountRow = document.getElementById('discountRow');
+                const checkoutBtn = document.getElementById('checkoutBtn');
+
+                if (!list) return;
+
+                if (currentCart.length === 0) {
+                    list.innerHTML = `
+                        <div class="cart-empty">
+                            <i class="fas fa-shopping-cart"></i>
+                            <h3>سبد خرید خالی است</h3>
+                            <p>محصولات مورد نظر خود را به سبد خرید اضافه کنید.</p>
+                            <a href="index.html" class="shop-btn">مشاهده محصولات</a>
+                        </div>
+                    `;
+                    document.getElementById('suggestedProducts').style.display = 'none';
+                    updateSummary(0, 0, 0);
+                    if (checkoutBtn) checkoutBtn.disabled = true;
+                    return;
+                }
+
+                document.getElementById('suggestedProducts').style.display = 'block';
+
+                let html = '';
+                let subtotal = 0;
+                let totalItems = 0;
+
+                currentCart.forEach((item, index) => {
+                    const priceNum = parsePrice(item.price);
+                    const subtotalItem = priceNum * item.quantity;
+                    subtotal += subtotalItem;
+                    totalItems += item.quantity;
+
+                    const pack = getCartPack(item);
+                    const typeLabel = item.type === 'package'
+                        ? 'بسته‌ای'
+                        : 'کارتنی' + (pack > 1 ? ` (${toFaDigits(pack)} بسته)` : '');
+                    const typeClass = item.type === 'package' ? 'package' : 'cartoon';
+                    const typeIcon = item.type === 'package' ? 'fa-box' : 'fa-film';
+
+                    html += `
+                        <div class="cart-item" data-index="${index}">
+                            <div class="cart-item-image">
+                                <img src="${item.image}" alt="${item.name}" onerror="this.src='https://placehold.co/90x90/2a2a2a/D4A017?text=Zamani'">
+                            </div>
+                            <div class="cart-item-info">
+                                <div class="cart-item-name">${item.name}</div>
+                                <div class="cart-item-type">
+                                    <span class="type-badge ${typeClass}">
+                                        <i class="fas ${typeIcon}"></i> ${typeLabel}
+                                    </span>
+                                </div>
+                                <div class="cart-item-price">
+                                    ${formatPrice(priceNum)}
+                                    <span class="old">${item.originalPrice ? formatPrice(parsePrice(item.originalPrice)) : ''}</span>
+                                </div>
+                            </div>
+                            <div class="cart-item-controls">
+                                <div class="qty-control">
+                                    <button class="qty-btn qty-minus" data-index="${index}"><i class="fas fa-minus"></i></button>
+                                    <span class="qty-value" id="qty-${index}">${item.quantity}</span>
+                                    <button class="qty-btn qty-plus" data-index="${index}"><i class="fas fa-plus"></i></button>
+                                </div>
+                                <button class="cart-item-delete" data-index="${index}">
+                                    <i class="fas fa-trash-alt"></i>
+                                </button>
+                            </div>
+                            <div class="cart-item-subtotal">
+                                <strong>${formatPrice(subtotalItem)}</strong>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                list.innerHTML = html;
+
+                // به‌روزرسانی خلاصه
+                updateSummary(totalItems, subtotal, getAppliedDiscount());
+
+                // آپدیت تعداد
+                if (totalItemsSpan) totalItemsSpan.textContent = totalItems;
+                if (summaryItems) summaryItems.textContent = totalItems;
+
+                if (checkoutBtn) checkoutBtn.disabled = false;
+
+                // رویدادها
+                document.querySelectorAll('.qty-minus').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const idx = parseInt(this.getAttribute('data-index'));
+                        changeQuantity(idx, -1);
+                    });
+                });
+
+                document.querySelectorAll('.qty-plus').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const idx = parseInt(this.getAttribute('data-index'));
+                        changeQuantity(idx, 1);
+                    });
+                });
+
+                document.querySelectorAll('.cart-item-delete').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const idx = parseInt(this.getAttribute('data-index'));
+                        removeItem(idx);
+                    });
+                });
+
+                // رندر محصولات پیشنهادی
+                renderSuggestedProducts();
+            }
+
+            // ===== به‌روزرسانی خلاصه =====
+            let appliedDiscount = 0;
+            let discountCode = '';
+
+            // قواعد فروش (هم‌راستا با تنظیمات بک‌اند)
+            const SHOP_MIN_BALANCE = 3000000;
+            const SHOP_SHIPPING_FEE = 130000;
+            const SHOP_FREE_SHIPPING_FROM = 3000000;
+
+            function shippingFor(subtotal) {
+                const value = Number(subtotal) || 0;
+                if (value <= 0) return 0;
+                return value >= SHOP_FREE_SHIPPING_FROM ? 0 : SHOP_SHIPPING_FEE;
+            }
+
+            function cartSubtotal() {
+                return currentCart.reduce(function (sum, item) {
+                    return sum + (parsePrice(item.price) * item.quantity);
+                }, 0);
+            }
+
+            // مبلغی که مشتری واقعاً باید بپردازد (همان منطق محاسبه سرور):
+            // جمع اقلام - تخفیف + هزینه ارسال. برای کارت به کارت و مانده حساب
+            // باید از این مبلغ استفاده شود، نه فقط جمع اقلام.
+            function cartGrandTotal() {
+                const sub = cartSubtotal();
+                return Math.max(0, sub - (Number(appliedDiscount) || 0)) + shippingFor(sub);
+            }
+
+            function selectedPaymentKey() {
+                const selected = document.querySelector('#cartPaymentMethods .cart-pay-option.selected');
+                return selected ? selected.dataset.method : 'online';
+            }
+
+            function updateSummary(items, subtotal, discount = 0) {
+                const summarySubtotal = document.getElementById('summarySubtotal');
+                const summaryTotal = document.getElementById('summaryTotal');
+                const summaryDiscount = document.getElementById('summaryDiscount');
+                const discountRow = document.getElementById('discountRow');
+                const shippingEl = document.getElementById('summaryShipping');
+                const freeNote = document.getElementById('freeShippingNote');
+
+                if (summarySubtotal) summarySubtotal.textContent = formatPrice(subtotal);
+                const shipping = shippingFor(subtotal);
+                const total = Math.max(0, subtotal - discount) + shipping;
+
+                if (summaryTotal) summaryTotal.textContent = formatPrice(total);
+                if (shippingEl) {
+                    shippingEl.textContent = shipping === 0 ? 'رایگان' : formatPrice(shipping);
+                    shippingEl.classList.toggle('shipping-free', shipping === 0);
+                }
+                if (freeNote) {
+                    freeNote.style.display = (subtotal > 0 && shipping === 0) ? 'block' : 'none';
+                }
+
+                if (discount > 0) {
+                    if (discountRow) discountRow.style.display = 'flex';
+                    if (summaryDiscount) summaryDiscount.textContent = `- ${formatPrice(discount)}`;
+                } else {
+                    if (discountRow) discountRow.style.display = 'none';
+                }
+
+                // بروزرسانی بخش تسویه بخشی از حساب
+                if (typeof syncSettlementSection === 'function') {
+                    syncSettlementSection();
+                }
+            }
+
+            function getAppliedDiscount() {
+                return appliedDiscount;
+            }
+
+            // ===== تغییر تعداد =====
+            function changeQuantity(index, delta) {
+                if (index < 0 || index >= currentCart.length) return;
+                const newQty = currentCart[index].quantity + delta;
+                if (newQty <= 0) {
+                    removeItem(index);
+                    return;
+                }
+                currentCart[index].quantity = newQty;
+                saveCart(currentCart);
+                syncServerCart();
+                renderCart();
+                if (discountCode) { applyCouponCode(discountCode, { silent: true }); }
+                showToast(`تعداد ${currentCart[index].name} به ${newQty} تغییر یافت`, 'success', 2000);
+            }
+
+            // ===== حذف آیتم =====
+            function removeItem(index) {
+                if (index < 0 || index >= currentCart.length) return;
+                const removed = currentCart[index];
+                currentCart.splice(index, 1);
+                saveCart(currentCart);
+                syncServerCart();
+                renderCart();
+                if (discountCode) { applyCouponCode(discountCode, { silent: true }); }
+                showToast(`${removed.name} از سبد خرید حذف شد`, 'error', 2500);
+            }
+
+            // ===== خالی کردن سبد =====
+            document.getElementById('clearCartBtn')?.addEventListener('click', function() {
+                if (currentCart.length === 0) {
+                    showToast('سبد خرید قبلاً خالی است', 'info', 2000);
+                    return;
+                }
+                if (confirm('آیا مطمئن هستید که می‌خواهید تمام محصولات را از سبد خرید حذف کنید؟')) {
+                    currentCart = [];
+                    saveCart(currentCart);
+                    syncServerCart();
+                    renderCart();
+                    showToast('سبد خرید خالی شد', 'error', 2500);
+                }
+            });
+
+            // ===== اعمال کد تخفیف =====
+            // نرمال‌سازی کد هنگام کپی/الصاق: حذف نویسه‌های نامرئی و کنترلی،
+            // تبدیل ارقام فارسی/عربی به لاتین و یکسان‌سازی حروف
+            function normalizeCouponCode(value) {
+                let s = String(value == null ? '' : value);
+                s = s.replace(/[\u200b-\u200f\u202a-\u202e\ufeff\u00ad\u061c]/g, '');
+                s = s.replace(/[\u0660-\u0669]/g, function(d) { return String(d.charCodeAt(0) - 0x0660); });
+                s = s.replace(/[\u06f0-\u06f9]/g, function(d) { return String(d.charCodeAt(0) - 0x06f0); });
+                s = s.replace(/[\u00a0\u2007\u202f]/g, ' ');
+                return s.trim().toUpperCase();
+            }
+
+            async function applyCouponCode(codeToApply, opts = {}) {
+                const silent = !!opts.silent;
+                const input = document.getElementById('discountInput');
+                const code = normalizeCouponCode(codeToApply || (input ? input.value : ''));
+                const msg = document.getElementById('discountMessage');
+
+                if (!code) {
+                    if (!silent && msg) {
+                        msg.textContent = 'لطفاً کد تخفیف را وارد کنید';
+                        msg.className = 'discount-message error';
+                    }
+                    return;
+                }
+
+                if (input) input.value = code;
+
+                const subtotal = currentCart.reduce((sum, item) => sum + (parsePrice(item.price) * item.quantity), 0);
+                if (subtotal <= 0) {
+                    if (!silent && msg) {
+                        msg.textContent = 'سبد خرید شما خالی است.';
+                        msg.className = 'discount-message error';
+                    }
+                    return;
+                }
+
+                // ابتدا بررسی در دیتابیس سرور
+                let serverDiscount = null;
+                let lookupFailed = false;
+                try {
+                    const res = await apiCall('products/discounts/?code=' + encodeURIComponent(code));
+                    if (!res.success) {
+                        lookupFailed = true;
+                    } else {
+                        const list = (res.data && (res.data.results || res.data)) || [];
+                        if (Array.isArray(list) && list.length > 0) {
+                            serverDiscount = list.find(d => normalizeCouponCode(d.code) === code) || list[0];
+                        }
+                    }
+                } catch (e) {
+                    lookupFailed = true;
+                    console.warn('Check server discount error:', e);
+                }
+
+                // خطا در ارتباط/نشست: نباید پیام «کد نامعتبر» نشان داده شود
+                if (!serverDiscount && lookupFailed) {
+                    appliedDiscount = 0;
+                    discountCode = '';
+                    updateSummary(currentCart.reduce((sum, item) => sum + item.quantity, 0), subtotal, 0);
+                    const failMsg = 'بررسی کد تخفیف ممکن نشد؛ اتصال اینترنت و ورود به حساب خود را بررسی کنید.';
+                    if (!silent && msg) { msg.textContent = failMsg; msg.className = 'discount-message error'; }
+                    if (!silent) showToast(failMsg, 'error', 3200);
+                    return;
+                }
+
+                let percent = 0;
+                let isAll = true;
+                let targetProduct = '';
+
+                if (serverDiscount) {
+                    // اعتبارسنجی وضعیت/تاریخ/استفاده کوپن
+                    const today = new Date();
+                    const todayStr = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+                    if (serverDiscount.is_active === false) {
+                        if (!silent && msg) { msg.textContent = 'این کد تخفیف غیرفعال است.'; msg.className = 'discount-message error'; }
+                        if (!silent) showToast('این کد تخفیف غیرفعال است.', 'error', 2500);
+                        appliedDiscount = 0; discountCode = '';
+                        updateSummary(currentCart.reduce((sum, item) => sum + item.quantity, 0), subtotal, 0);
+                        return;
+                    }
+                    if (serverDiscount.is_used) {
+                        if (!silent && msg) { msg.textContent = 'این کد تخفیف قبلاً استفاده شده است.'; msg.className = 'discount-message error'; }
+                        if (!silent) showToast('این کد تخفیف قبلاً استفاده شده است.', 'error', 2500);
+                        appliedDiscount = 0; discountCode = '';
+                        updateSummary(currentCart.reduce((sum, item) => sum + item.quantity, 0), subtotal, 0);
+                        return;
+                    }
+                    if (serverDiscount.start_date && String(serverDiscount.start_date).slice(0, 10) > todayStr) {
+                        if (!silent && msg) { msg.textContent = 'زمان استفاده از این کد تخفیف هنوز شروع نشده است.'; msg.className = 'discount-message error'; }
+                        if (!silent) showToast('زمان استفاده از این کد تخفیف هنوز شروع نشده است.', 'error', 2500);
+                        appliedDiscount = 0; discountCode = '';
+                        updateSummary(currentCart.reduce((sum, item) => sum + item.quantity, 0), subtotal, 0);
+                        return;
+                    }
+                    if (serverDiscount.end_date && String(serverDiscount.end_date).slice(0, 10) < todayStr) {
+                        if (!silent && msg) { msg.textContent = 'این کد تخفیف منقضی شده است.'; msg.className = 'discount-message error'; }
+                        if (!silent) showToast('این کد تخفیف منقضی شده است.', 'error', 2500);
+                        appliedDiscount = 0; discountCode = '';
+                        updateSummary(currentCart.reduce((sum, item) => sum + item.quantity, 0), subtotal, 0);
+                        return;
+                    }
+
+                    percent = Number(serverDiscount.percent) || 0;
+                    isAll = serverDiscount.discount_type === 'ALL' || !serverDiscount.product_name || serverDiscount.product_name === 'همه محصولات';
+                    targetProduct = serverDiscount.product_name || '';
+                } else {
+                    const validCodes = {
+                        'ZAMANI10': 10,
+                        'ZAMANI20': 20,
+                        'WELCOME': 15,
+                        'SPECIAL': 25
+                    };
+                    if (validCodes[code]) {
+                        percent = validCodes[code];
+                        isAll = true;
+                    }
+                }
+
+                if (percent > 0) {
+                    let discountAmount = 0;
+                    if (isAll) {
+                        discountAmount = Math.floor(subtotal * (percent / 100));
+                    } else {
+                        // تطبیق محصول تخفیف با آیتم‌های سبد (انعطاف‌پذیر برای اختلاف نگارش/عدد/واحد)
+                        const norm = s => {
+                            const mapFa = '۰۱۲۳۴۵۶۷۸۹';
+                            const mapAr = '٠١٢٣٤٥٦٧٨٩';
+                            let out = String(s || '').toLowerCase();
+                            out = out.replace(/[۰-۹]/g, d => String(mapFa.indexOf(d)));
+                            out = out.replace(/[٠-٩]/g, d => String(mapAr.indexOf(d)));
+                            out = out.replace(/ي/g, 'ی').replace(/ك/g, 'ک');
+                            out = out.replace(/درصد/g, ' ').replace(/٪/g, ' ').replace(/گرمی/g, ' ').replace(/گرم/g, ' ');
+                            return out.replace(/[\s\u200c\-_/(){}\[\]؟،,:.|]+/g, '');
+                        };
+                        const targetNorm = norm(targetProduct);
+                        const targetNums = String(targetProduct || '').replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).match(/\d+/g) || [];
+                        const matchingItems = currentCart.filter(it => {
+                            const nameNorm = norm(it.name);
+                            if (!targetNorm || !nameNorm) return false;
+                            if (nameNorm.indexOf(targetNorm) !== -1 || targetNorm.indexOf(nameNorm) !== -1) return true;
+                            // تطبیق عددی/توکنی: مثلا «استیک 60 درصد» با «استیک ۶۰ گرمی»
+                            if (targetNums.length) {
+                                const nameNums = String(it.name || '').replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).match(/\d+/g) || [];
+                                const sharedNum = targetNums.some(n => nameNums.includes(n));
+                                if (sharedNum) {
+                                    const compactTarget = norm(String(targetProduct || '').replace(/\d+/g, ''));
+                                    const compactName = norm(String(it.name || '').replace(/\d+/g, ''));
+                                    if (compactTarget && compactName && (compactName.indexOf(compactTarget) !== -1 || compactTarget.indexOf(compactName) !== -1)) return true;
+                                }
+                            }
+                            return false;
+                        });
+                        if (matchingItems.length > 0) {
+                            const productSubtotal = matchingItems.reduce((sum, it) => sum + (parsePrice(it.price) * it.quantity), 0);
+                            discountAmount = Math.floor(productSubtotal * (percent / 100));
+                        } else {
+                            if (!silent && msg) {
+                                msg.textContent = `این کد تخفیف مربوط به «${targetProduct}» است که در سبد خرید شما نیست.`;
+                                msg.className = 'discount-message error';
+                            }
+                            appliedDiscount = 0;
+                            discountCode = '';
+                            updateSummary(currentCart.reduce((sum, item) => sum + item.quantity, 0), subtotal, 0);
+                            return;
+                        }
+                    }
+
+                    appliedDiscount = discountAmount;
+                    discountCode = code;
+
+                    if (msg) {
+                        msg.textContent = `✅ کد تخفیف با موفقیت اعمال شد! (${percent}٪ تخفیف - ${formatPrice(discountAmount)})`;
+                        msg.className = 'discount-message success';
+                    }
+                    showToast(`🎉 کد تخفیف ${code} اعمال شد`, 'success', 3000);
+                    updateSummary(
+                        currentCart.reduce((sum, item) => sum + item.quantity, 0),
+                        subtotal,
+                        appliedDiscount
+                    );
+                } else {
+                    if (!silent && msg) {
+                        msg.textContent = 'کد تخفیف نامعتبر یا منقضی شده است';
+                        msg.className = 'discount-message error';
+                    }
+                    if (!silent) showToast('کد تخفیف نامعتبر است', 'error', 2500);
+                    appliedDiscount = 0;
+                    discountCode = '';
+                    updateSummary(currentCart.reduce((sum, item) => sum + item.quantity, 0), subtotal, 0);
+                }
+            }
+
+            document.getElementById('discountApplyBtn')?.addEventListener('click', function() {
+                applyCouponCode();
+            });
+
+            // پیش‌پر کردن کد تخفیف منتقل‌شده از پنل مشتری (بدون اعمال خودکار؛ مشتری باید دستی اعمال کند)
+            setTimeout(() => {
+                const pending = localStorage.getItem('pendingCouponCode');
+                if (pending) {
+                    localStorage.removeItem('pendingCouponCode');
+                    const inp = document.getElementById('discountInput');
+                    if (inp) inp.value = pending;
+                    const msg = document.getElementById('discountMessage');
+                    if (msg) {
+                        msg.textContent = 'کد تخفیف وارد شد. برای اعمال آن روی سبد خرید، دکمه «اعمال» را بزنید.';
+                        msg.className = 'discount-message success';
+                    }
+                }
+            }, 600);
+
+            // ===== ادامه خرید / تسویه حساب =====
+            // ===== ابزارهای ارتباط با سرور =====
+            // در حالت محلی (localhost/Live Server یا فایل) سرور روی پورت 8001 است؛
+            // در غیر این صورت سرور از همان دامنه‌ی سایت پاسخ می‌دهد.
+            const API_BASE = (function() {
+                const h = (location.hostname || '').toLowerCase();
+                const isLocal = location.protocol === 'file:' || h === 'localhost' || h === '127.0.0.1';
+                return isLocal ? 'http://127.0.0.1:8001' : window.location.origin;
+            })();
+            const API_PREFIX = '/api/';
+            function getToken() {
+                return localStorage.getItem('access_token') || '';
+            }
+            async function apiCall(path, opts) {
+                try {
+                    const headers = { 'Content-Type': 'application/json' };
+                    let token = getToken();
+                    if (token) headers['Authorization'] = 'Bearer ' + token;
+                    let resp = await fetch(API_BASE + API_PREFIX + path, Object.assign({}, opts, { headers: headers }));
+                    // نشست منقضی: یک‌بار توکن را نوسازی و درخواست را تکرار می‌کنیم
+                    if (resp.status === 401) {
+                        const refreshed = await refreshSession();
+                        if (refreshed) {
+                            token = getToken();
+                            headers['Authorization'] = 'Bearer ' + token;
+                            resp = await fetch(API_BASE + API_PREFIX + path, Object.assign({}, opts, { headers: headers }));
+                        }
+                    }
+                    let data = null;
+                    try { data = await resp.json(); } catch (e) {}
+                    return { success: resp.ok, status: resp.status, data: data };
+                } catch (e) {
+                    return { success: false, status: 0, data: null };
+                }
+            }
+
+            // نوسازی توکن دسترسی با توکن refresh (بدون ریدایرکت به صفحه ورود)
+            async function refreshSession() {
+                try {
+                    const refresh = localStorage.getItem('refresh_token');
+                    if (!refresh) return false;
+                    const resp = await fetch(API_BASE + API_PREFIX + 'accounts/refresh/', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ refresh: refresh })
+                    });
+                    if (!resp.ok) return false;
+                    const body = await resp.json();
+                    if (body && body.access) {
+                        localStorage.setItem('access_token', body.access);
+                        if (body.refresh) localStorage.setItem('refresh_token', body.refresh);
+                        return true;
+                    }
+                } catch (e) { /* noop */ }
+                return false;
+            }
+
+            // ارسال فرم‌دیتا (برای بارگذاری رسیدها)
+            async function apiUpload(path, formData) {
+                try {
+                    const headers = {};
+                    const token = getToken();
+                    if (token) headers['Authorization'] = 'Bearer ' + token;
+                    const resp = await fetch(API_BASE + API_PREFIX + path, {
+                        method: 'POST',
+                        body: formData,
+                        headers: headers
+                    });
+                    let data = null;
+                    try { data = await resp.json(); } catch (e) {}
+                    return { success: resp.ok, status: resp.status, data: data };
+                } catch (e) {
+                    return { success: false, status: 0, data: null };
+                }
+            }
+
+            function apiErrorText(data) {
+                if (!data) return '';
+                const value = data.error || data.detail || data.non_field_errors;
+                if (Array.isArray(value)) return String(value[0] || '');
+                if (value) return String(value);
+                const firstKey = Object.keys(data)[0];
+                if (firstKey) {
+                    const v = data[firstKey];
+                    return Array.isArray(v) ? String(v[0] || '') : String(v);
+                }
+                return '';
+            }
+
+            // ===== نگاشت محصولات سایت به محصولات واقعی سرور =====
+            // (شناسه محصول برای ثبت سفارش + تعداد بسته داخل هر کارتن)
+            let _productMapPromise = null;
+            function ensureProductMap() {
+                if (window.ZamaniProductMap && ZamaniProductMap.ready()) return Promise.resolve(true);
+                if (_productMapPromise) return _productMapPromise;
+                _productMapPromise = apiCall('products/products/', { method: 'GET' }).then(function(res) {
+                    const data = res && res.data;
+                    const arr = Array.isArray(data) ? data : ((data && (data.results || data.items)) || []);
+                    if (window.ZamaniProductMap && arr.length) {
+                        ZamaniProductMap.build(arr);
+                        return true;
+                    }
+                    return false;
+                }).catch(function() { return false; });
+                return _productMapPromise;
+            }
+            ensureProductMap().then(function() { return refreshCartPrices(); }).then(function() { renderCart(); });
+
+            // شناسه محصول سرور برای یک آیتم سبد
+            function resolveCartProductId(item) {
+                if (window.ZamaniProductMap && ZamaniProductMap.ready()) {
+                    return ZamaniProductMap.catalogIdFor(item);
+                }
+                if (item.catalogId != null) return item.catalogId;
+                if (item.product != null) return item.product;
+                return item.id != null ? item.id : null;
+            }
+
+            // بهروزرسانی قیمت سبد از منبع معتبر سرور (قیمت پخشکننده/مشتری).
+            // بدون این کار، مشتری پخشکننده مبلغی متفاوت از فاکتور نهایی میدید.
+            window.__priceAvailabilityById = window.__priceAvailabilityById || {};
+            async function refreshCartPrices() {
+                if (!getToken() || !currentCart.length) return false;
+                await ensureProductMap();
+                const res = await apiCall('pricing/effective/', { method: 'GET' });
+                const rows = res && res.data;
+                if (!res.success || !Array.isArray(rows) || !rows.length) return false;
+
+                const byProduct = {};
+                rows.forEach(function(row) {
+                    byProduct[row.product] = row.price;
+                    window.__priceAvailabilityById[row.product] = row.price_available !== false;
+                });
+                let changed = false;
+                currentCart.forEach(function(item) {
+                    const pid = resolveCartProductId(item);
+                    const effective = byProduct[pid];
+                    if (effective == null || effective <= 0) return;
+                    const isCarton = (item.type === 'cartoon' || item.unit === 'carton');
+                    const pack = getCartPack(item);
+                    const unitPrice = isCarton ? effective * (pack || 1) : effective;
+                    if (parsePrice(item.price) !== unitPrice) {
+                        item.price = unitPrice;
+                        changed = true;
+                    }
+                });
+                if (changed) saveCart(currentCart);
+                return changed;
+            }
+
+            // قلم‌های ارسالی به سفارش (واحد خرید: بسته‌ای یا کارتنی)
+            async function buildOrderItems(cartItems) {
+                await ensureProductMap();
+                return cartItems.map(function(it) {
+                    return {
+                        product: resolveCartProductId(it),
+                        name: it.name || '',
+                        price: it.price || 0,
+                        quantity: it.quantity || 1,
+                        unit: (it.type === 'cartoon' || it.unit === 'carton') ? 'carton' : 'package',
+                        pack_per_carton: getCartPack(it)
+                    };
+                });
+            }
+
+            // همگام‌سازی سبد سرور با سبد محلی؛ بعد از حذف/تغییر تعداد/خالی کردن
+            // تا آیتم حذف‌شده از سبد سرور هم واقعاً پاک شود.
+            async function syncServerCart() {
+                if (!getToken()) return;
+                await ensureProductMap();
+                const items = (currentCart || []).map(function(it) {
+                    return {
+                        product: resolveCartProductId(it),
+                        name: it.name || '',
+                        quantity: it.quantity || 1,
+                        unit: (it.type === 'cartoon' || it.unit === 'carton') ? 'carton' : 'package'
+                    };
+                }).filter(function(it) { return it.product != null; });
+                return apiCall('cart/sync/', {
+                    method: 'POST',
+                    body: JSON.stringify({ items: items })
+                });
+            }
+
+            // ===== روش پرداخت / رسید =====
+            const RECEIPT_REQUIRED_METHODS = ['card', 'cash', 'cheque'];
+            let selectedReceiptFiles = [];
+            let cardCurrentReceiptFiles = [];
+            let prevInvoiceReceiptFiles = [];
+            let customerPrevDebt = 0;
+            let selectedPrevInvoice = null; // {id, invoice_number, remaining, payable, ...}
+
+            function setSelectedMethod(key) {
+                document.querySelectorAll('#cartPaymentMethods .cart-pay-option').forEach(o => {
+                    o.classList.toggle('selected', o.dataset.method === key);
+                });
+            }
+
+            function syncPaymentAccounts() {
+                const acc = document.querySelector('#cartPaymentMethods .cart-payment-accounts');
+                if (!acc) return;
+                const key = selectedPaymentKey();
+                acc.style.display = (key === 'card') ? 'block' : 'none';
+            }
+
+            function renderReceiptPreviewGeneric(files, boxId, onRemove) {
+                const box = document.getElementById(boxId);
+                if (!box) return;
+                box.innerHTML = (files || []).map(function (file, index) {
+                    return '<div class="receipt-chip"><i class="fas fa-file-image"></i>' +
+                        '<span title="' + file.name + '">' + file.name + '</span>' +
+                        '<button type="button" data-index="' + index + '" title="حذف"><i class="fas fa-times"></i></button></div>';
+                }).join('');
+                box.querySelectorAll('button[data-index]').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        const idx = parseInt(this.dataset.index, 10);
+                        onRemove(idx);
+                    });
+                });
+            }
+
+            function renderReceiptPreview() {
+                renderReceiptPreviewGeneric(selectedReceiptFiles, 'receiptPreview', function (idx) {
+                    selectedReceiptFiles.splice(idx, 1);
+                    renderReceiptPreview();
+                });
+            }
+            function renderCardCurrentReceiptPreview() {
+                renderReceiptPreviewGeneric(cardCurrentReceiptFiles, 'cardCurrentReceiptPreview', function (idx) {
+                    cardCurrentReceiptFiles.splice(idx, 1);
+                    renderCardCurrentReceiptPreview();
+                });
+            }
+            function renderPrevInvoiceReceiptPreview() {
+                renderReceiptPreviewGeneric(prevInvoiceReceiptFiles, 'prevInvoiceReceiptPreview', function (idx) {
+                    prevInvoiceReceiptFiles.splice(idx, 1);
+                    renderPrevInvoiceReceiptPreview();
+                });
+            }
+
+            function appendFilesToList(inputEl, listRef, afterChange) {
+                if (!inputEl) return;
+                inputEl.addEventListener('change', function () {
+                    const incoming = Array.prototype.slice.call(this.files || []);
+                    incoming.forEach(function (file) {
+                        const exists = listRef.some(function (f) {
+                            return f.name === file.name && f.size === file.size;
+                        });
+                        if (!exists) listRef.push(file);
+                    });
+                    this.value = '';
+                    if (typeof afterChange === 'function') afterChange();
+                });
+            }
+
+            function canUseBalanceMethod(total) {
+                return Number(total || 0) > SHOP_MIN_BALANCE;
+            }
+
+            function updatePaymentSummaries() {
+                const payableTotal = cartGrandTotal();
+                const fmt = formatPrice;
+                const prev = Number(customerPrevDebt || 0);
+
+                const cardPrev = document.getElementById('cardPrevDebtTotal');
+                const cardCurr = document.getElementById('cardCurrentPurchase');
+                const cardCurrLabel = document.getElementById('cardCurrentPurchaseTotalLabel');
+                if (cardPrev) cardPrev.textContent = fmt(prev);
+                if (cardCurr) cardCurr.textContent = fmt(payableTotal);
+                if (cardCurrLabel) cardCurrLabel.textContent = fmt(payableTotal);
+
+                const bPrev = document.getElementById('balancePrevDebt');
+                const bCurr = document.getElementById('balanceCurrentBuy');
+                const bTotal = document.getElementById('balanceGrandTotal');
+                if (bPrev) bPrev.textContent = fmt(prev);
+                if (bCurr) bCurr.textContent = fmt(payableTotal);
+                if (bTotal) bTotal.textContent = fmt(prev + payableTotal);
+
+                const hint = document.getElementById('cardCurrentPayHint');
+                if (hint) {
+                    if (payableTotal > SHOP_MIN_BALANCE) {
+                        hint.textContent = 'هر مبلغی از خرید فعلی باقی بماند، به‌عنوان مانده حساب همان فاکتور ثبت می‌شود (خرید بالای ۳,۰۰۰,۰۰۰ تومان).';
+                    } else {
+                        hint.textContent = 'برای خریدهای تا سقف ۳,۰۰۰,۰۰۰ تومان، مبلغ پرداخت خرید فعلی باید برابر کل مبلغ فاکتور باشد (امکان مانده حساب وجود ندارد).';
+                    }
+                }
+                const requiredMark = document.getElementById('cardCurrentReceiptRequiredMark');
+                if (requiredMark) requiredMark.style.display = '';
+            }
+
+            function clearPrevInvoiceLookupState(clearInput) {
+                selectedPrevInvoice = null;
+                const info = document.getElementById('prevInvoiceLookupInfo');
+                const fields = document.getElementById('prevInvoicePaymentFields');
+                const rem = document.getElementById('prevInvoiceRemainingLabel');
+                const amt = document.getElementById('prevInvoicePayAmountInput');
+                const err = document.getElementById('prevInvoiceError');
+                if (clearInput) {
+                    const num = document.getElementById('prevInvoiceNumberInput');
+                    if (num) num.value = '';
+                }
+                if (info) info.textContent = '';
+                if (fields) fields.style.display = 'none';
+                if (rem) rem.textContent = formatPrice(0);
+                if (amt) { if (window.AmountInput && window.AmountInput.set) window.AmountInput.set(amt, ''); else amt.value = ''; }
+                if (err) err.textContent = '';
+                // پاک‌سازی باید داخلی باشد (length=0)؛ اگر آرایه جدید بسازیم، شنونده change
+                // فایل ورودی همچنان به آرایه قبلی اشاره می‌کند و رسید انتخابی نادیده گرفته می‌شود.
+                prevInvoiceReceiptFiles.length = 0;
+                renderPrevInvoiceReceiptPreview();
+            }
+
+            function syncPaymentSections() {
+                const methodKey = selectedPaymentKey();
+                const subtotal = cartSubtotal();
+                const receiptSection = document.getElementById('receiptUploadSection'); // cash/cheque
+                const cardSection = document.getElementById('cardToCardSection');
+                const chequeSection = document.getElementById('chequeDetailsSection');
+                const balanceSection = document.getElementById('balanceInfoSection');
+
+                if (receiptSection) {
+                    const showGeneral = (methodKey === 'cash' || methodKey === 'cheque');
+                    receiptSection.style.display = showGeneral ? 'block' : 'none';
+                    if (!showGeneral) {
+                        const err = document.getElementById('receiptError');
+                        if (err) err.textContent = '';
+                    }
+                }
+                if (chequeSection) {
+                    const isCheque = methodKey === 'cheque';
+                    chequeSection.style.display = isCheque ? 'block' : 'none';
+                    if (!isCheque) {
+                        const err = document.getElementById('chequeDatesError');
+                        if (err) err.textContent = '';
+                    }
+                }
+                if (cardSection) {
+                    cardSection.style.display = (methodKey === 'card') ? 'block' : 'none';
+                    if (methodKey === 'card') {
+                        // پیشفرض: پرداخت کامل همان مبلغی است که در خلاصه سفارش نمایش داده میشود.
+                        const amtInput = document.getElementById('cardCurrentPayAmountInput');
+                        if (amtInput && !String(amtInput.value || '').trim()) {
+                            const full = cartGrandTotal();
+                            if (window.AmountInput && window.AmountInput.set) window.AmountInput.set(amtInput, full);
+                            else amtInput.value = String(full);
+                        }
+                    }
+                }
+                if (balanceSection) {
+                    const showBalance = (methodKey === 'balance');
+                    balanceSection.style.display = showBalance ? 'block' : 'none';
+                    const balErr = document.getElementById('balanceMethodError');
+                    if (balErr) balErr.textContent = '';
+                    if (showBalance && !canUseBalanceMethod(cartGrandTotal())) {
+                        if (balErr) balErr.textContent = 'امکان ثبت خرید با «مانده حساب» فقط برای خریدهای بالای ۳,۰۰۰,۰۰۰ تومان وجود دارد.';
+                    }
+                }
+
+                // پاکسازی خطاهای مربوط به روش‌های دیگر
+                if (methodKey !== 'card') {
+                    const e1 = document.getElementById('cardCurrentPayError');
+                    const e2 = document.getElementById('prevInvoiceError');
+                    if (e1) e1.textContent = '';
+                    if (e2) e2.textContent = '';
+                }
+
+                updatePaymentSummaries();
+                syncPaymentAccounts();
+            }
+
+            // سازگاری با کدهای قدیمی
+            function syncReceiptSection() { syncPaymentSections(); }
+            function syncSettlementSection() { syncPaymentSections(); }
+            function updateSettlementSummary() { updatePaymentSummaries(); }
+
+            document.querySelectorAll('#cartPaymentMethods .cart-pay-option').forEach(option => {
+                option.addEventListener('click', function () {
+                    const key = this.dataset.method;
+                    if (key === 'balance' && !canUseBalanceMethod(cartGrandTotal())) {
+                        showToast(
+                            'امکان خرید با «مانده حساب» فقط برای خریدهای بالای ۳,۰۰۰,۰۰۰ تومان وجود دارد؛ لطفاً روش پرداخت دیگری را انتخاب کنید.',
+                            'error',
+                            6500
+                        );
+                        return;
+                    }
+                    setSelectedMethod(key);
+                    syncPaymentSections();
+                });
+            });
+
+            // ===== کپی شماره کارت / شبا =====
+            function fallbackCopyText(text) {
+                const area = document.createElement('textarea');
+                area.value = text;
+                area.setAttribute('readonly', '');
+                area.style.position = 'fixed';
+                area.style.opacity = '0';
+                document.body.appendChild(area);
+                area.select();
+                area.setSelectionRange(0, area.value.length);
+                let ok = false;
+                try {
+                    ok = document.execCommand('copy');
+                } catch (e) {
+                    ok = false;
+                }
+                document.body.removeChild(area);
+                return ok;
+            }
+
+            function copyPaymentValue(btn) {
+                const target = document.getElementById(btn.dataset.copyTarget);
+                const value = btn.dataset.copyValue || (target ? target.textContent.trim() : '');
+                if (!value) return;
+
+                const done = function (ok) {
+                    if (!ok) {
+                        showToast('کپی انجام نشد؛ لطفاً شماره را دستی انتخاب کنید.', 'error');
+                        return;
+                    }
+                    const label = btn.querySelector('span');
+                    const icon = btn.querySelector('i');
+                    btn.classList.add('copied');
+                    if (label) label.textContent = 'کپی شد';
+                    if (icon) icon.className = 'fas fa-check';
+                    showToast('شماره با موفقیت کپی شد.', 'success', 2200);
+                    setTimeout(function () {
+                        btn.classList.remove('copied');
+                        if (label) label.textContent = 'کپی';
+                        if (icon) icon.className = 'far fa-copy';
+                    }, 2200);
+                };
+
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(value).then(function () {
+                        done(true);
+                    }).catch(function () {
+                        done(fallbackCopyText(value));
+                    });
+                } else {
+                    done(fallbackCopyText(value));
+                }
+            }
+
+            document.querySelectorAll('.pay-copy-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    copyPaymentValue(this);
+                });
+            });
+
+            appendFilesToList(document.getElementById('receiptInput'), selectedReceiptFiles, function () {
+                const err = document.getElementById('receiptError');
+                if (err) err.textContent = '';
+                renderReceiptPreview();
+            });
+            appendFilesToList(document.getElementById('cardCurrentReceiptInput'), cardCurrentReceiptFiles, function () {
+                const err = document.getElementById('cardCurrentPayError');
+                if (err) err.textContent = '';
+                renderCardCurrentReceiptPreview();
+            });
+            appendFilesToList(document.getElementById('prevInvoiceReceiptInput'), prevInvoiceReceiptFiles, function () {
+                const err = document.getElementById('prevInvoiceError');
+                if (err) err.textContent = '';
+                renderPrevInvoiceReceiptPreview();
+            });
+            renderReceiptPreview();
+            renderCardCurrentReceiptPreview();
+            renderPrevInvoiceReceiptPreview();
+
+            // ===== پرداخت مانده حساب فاکتور قبلی (کارت به کارت) =====
+            const togglePrevBtn = document.getElementById('togglePrevInvoicePayBtn');
+            if (togglePrevBtn) {
+                togglePrevBtn.addEventListener('click', function () {
+                    const panel = document.getElementById('prevInvoicePayPanel');
+                    if (!panel) return;
+                    const show = panel.style.display === 'none' || !panel.style.display;
+                    panel.style.display = show ? 'block' : 'none';
+                    if (!show) {
+                        clearPrevInvoiceLookupState(true);
+                    }
+                });
+            }
+
+            async function lookupPrevInvoice() {
+                const errEl = document.getElementById('prevInvoiceError');
+                const infoEl = document.getElementById('prevInvoiceLookupInfo');
+                const fieldsEl = document.getElementById('prevInvoicePaymentFields');
+                const remEl = document.getElementById('prevInvoiceRemainingLabel');
+                const numEl = document.getElementById('prevInvoiceNumberInput');
+                const amtEl = document.getElementById('prevInvoicePayAmountInput');
+                if (errEl) errEl.textContent = '';
+                if (infoEl) infoEl.textContent = '';
+                if (fieldsEl) fieldsEl.style.display = 'none';
+                selectedPrevInvoice = null;
+
+                const number = (numEl ? numEl.value : '').trim();
+                if (!number) {
+                    if (errEl) errEl.textContent = 'شماره فاکتور را وارد کنید.';
+                    return;
+                }
+                if (!getToken()) {
+                    redirectToLogin();
+                    return;
+                }
+                if (infoEl) infoEl.textContent = 'در حال بررسی فاکتور...';
+                try {
+                    const res = await apiCall('orders/invoice-lookup/?number=' + encodeURIComponent(number), { method: 'GET' });
+                    if (!res.success) {
+                        if (infoEl) infoEl.textContent = '';
+                        if (errEl) errEl.textContent = apiErrorText(res.data || res) || 'فاکتور یافت نشد.';
+                        return;
+                    }
+                    const inv = res.data || {};
+                    if (!inv.payable || Number(inv.remaining || 0) <= 0) {
+                        if (infoEl) infoEl.textContent = '';
+                        if (errEl) errEl.textContent = 'این فاکتور مانده حساب قابل پرداخت ندارد.';
+                        return;
+                    }
+                    selectedPrevInvoice = inv;
+                    if (infoEl) infoEl.innerHTML = 'فاکتور #' + (inv.invoice_number || inv.id || '') + ' | مبلغ کل: ' + formatPrice(inv.total || 0) + ' | پرداخت‌شده: ' + formatPrice(inv.paid || 0);
+                    if (remEl) remEl.textContent = formatPrice(inv.remaining || 0);
+                    if (amtEl && !amtEl.value) amtEl.value = String(Number(inv.remaining || 0));
+                    if (fieldsEl) fieldsEl.style.display = 'block';
+                } catch (e) {
+                    if (infoEl) infoEl.textContent = '';
+                    if (errEl) errEl.textContent = 'خطا در ارتباط با سرور هنگام بررسی فاکتور.';
+                }
+            }
+
+            const lookupPrevInvoiceBtn = document.getElementById('lookupPrevInvoiceBtn');
+            if (lookupPrevInvoiceBtn) lookupPrevInvoiceBtn.addEventListener('click', lookupPrevInvoice);
+
+            function faDigitsForCard(value) {
+                return String(value == null ? '' : value).replace(/[0-9]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[Number(d)]; });
+            }
+
+            function setCardText(id, value) {
+                const el = document.getElementById(id);
+                if (el) el.textContent = value || '—';
+            }
+
+            function setCardCopyValue(btnId, rawValue) {
+                const btn = document.querySelector('.pay-copy-btn[data-copy-target="' + btnId + '"]');
+                if (!btn) return;
+                if (rawValue) btn.setAttribute('data-copy-value', rawValue);
+                else btn.removeAttribute('data-copy-value');
+            }
+
+            async function loadPaymentCard() {
+                const res = await apiCall('customers/payment-card/', { method: 'GET' });
+                const card = res.success && res.data ? res.data : null;
+                const rawNumber = card ? (card.card_number || '') : '';
+                const rawSheba = card ? (card.sheba_number || '') : '';
+                const ownerParts = card ? [card.card_holder_name, card.card_bank_name].filter(function (x) { return !!x; }) : [];
+                const ownerLine = ownerParts.length
+                    ? 'به نام: ' + ownerParts.join(' — ')
+                    : 'اطلاعات صاحب کارت تنظیم نشده است';
+
+                setCardText('payCardNumber', rawNumber ? faDigitsForCard(rawNumber) : 'تنظیم نشده');
+                setCardText('payCardOwner', ownerLine);
+                setCardText('payShebaNumber', rawSheba ? faDigitsForCard(rawSheba) : 'تنظیم نشده');
+                setCardText('payShebaOwner', ownerLine);
+                setCardCopyValue('payCardNumber', rawNumber);
+                setCardCopyValue('payShebaNumber', rawSheba);
+            }
+
+            loadPaymentCard();
+
+            async function loadCustomerDebt() {
+                if (!getToken()) return;
+                try {
+                    const res = await apiCall('customers/', { method: 'GET' });
+                    if (res.success) {
+                        const c = res.data.results?.[0] || res.data;
+                        customerPrevDebt = Number(c && c.account_balance) || 0;
+                    }
+                } catch (e) { /* silently ignore */ }
+                updatePaymentSummaries();
+            }
+
+            loadCustomerDebt().then(function () {
+                syncPaymentSections();
+            });
+
+            const methodMap = { 'online': 'ONLINE', 'card': 'CARD', 'cash': 'CASH', 'cheque': 'CHECK', 'balance': 'BALANCE' };
+
+            function redirectToLogin() {
+                showToast('برای ادامه خرید باید وارد حساب کاربری شوید', 'error', 3500);
+                setTimeout(() => { window.location.href = 'dashbord.html'; }, 1800);
+            }
+
+            function initChequeJalaliPickers() {
+                const toFaD = (v) => String(v == null ? '' : v).replace(/[0-9]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+                let jCalFmt = null;
+                try {
+                    jCalFmt = new Intl.DateTimeFormat('en-US-u-ca-persian', { year: 'numeric', month: 'numeric', day: 'numeric', timeZone: 'UTC' });
+                } catch (e) { jCalFmt = null; }
+                if (!jCalFmt) return; // تقویم شمسی در این مرورگر پشتیبانی نمی‌شود
+                const jDateParts = (d) => {
+                    const p = {};
+                    jCalFmt.formatToParts(d).forEach((x) => {
+                        if (x.type === 'year' || x.type === 'month' || x.type === 'day') p[x.type] = Number(x.value);
+                    });
+                    return [p.year, p.month, p.day];
+                };
+                const jMonths = ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'];
+                const jMonthTitle = (jy, jm) => toFaD(jy) + ' ' + (jMonths[jm - 1] || '');
+                const gregOfJalali = (jy, jm) => {
+                    let g = new Date(Date.UTC(jy + 621, 2, 20));
+                    let cur;
+                    for (let iter = 0; iter < 6; iter++) {
+                        cur = jDateParts(g);
+                        if (cur[0] < jy || (cur[0] === jy && cur[1] < jm)) {
+                            const monthsAhead = (jy - cur[0]) * 12 + (jm - cur[1]);
+                            if (monthsAhead > 1) {
+                                g = new Date(g.getTime() + Math.round(monthsAhead * 30.44) * 86400000);
+                                continue;
+                            }
+                            let guard1 = 0;
+                            while ((cur[0] < jy || (cur[0] === jy && cur[1] < jm)) && guard1++ < 400) {
+                                g = new Date(g.getTime() + 86400000);
+                                cur = jDateParts(g);
+                            }
+                        }
+                        let guard2 = 0;
+                        while ((cur[0] > jy || (cur[0] === jy && cur[1] > jm)) && guard2++ < 400) {
+                            g = new Date(g.getTime() - 86400000);
+                            cur = jDateParts(g);
+                        }
+                        break;
+                    }
+                    cur = jDateParts(g);
+                    let guard3 = 0;
+                    while (cur[2] !== 1 && guard3++ < 40) {
+                        g = new Date(g.getTime() - 86400000);
+                        cur = jDateParts(g);
+                    }
+                    return g;
+                };
+                const jMonthLen = (jy, jm) => {
+                    if (jm <= 6) return 31;
+                    const ny = jm === 12 ? jy + 1 : jy;
+                    const nm = jm === 12 ? 1 : jm + 1;
+                    return Math.round((gregOfJalali(ny, nm).getTime() - gregOfJalali(jy, jm).getTime()) / 86400000);
+                };
+                const todayJ = jDateParts(new Date());
+
+                function wire(displayId, hiddenId) {
+                    const show = document.getElementById(displayId);
+                    const hidden = document.getElementById(hiddenId);
+                    if (!show || !hidden) return;
+                    const wrap = show.closest('.jdate-wrap');
+                    const pop = wrap ? wrap.querySelector('.jcal-pop') : null;
+                    const icon = wrap ? wrap.querySelector('.jcal-icon') : null;
+                    if (!wrap || !pop) return;
+                    const state = { jy: todayJ[0], jm: todayJ[1], open: false };
+
+                    const syncDisplay = () => {
+                        const m = String(hidden.value || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+                        if (m) {
+                            const j = jDateParts(new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]))));
+                            show.value = jMonthTitle(j[0], j[1]) + ' ' + toFaD(j[2]);
+                        } else {
+                            show.value = '';
+                        }
+                    };
+                    const close = () => { state.open = false; pop.classList.remove('open', 'show-years'); };
+                    const build = () => {
+                        const len = jMonthLen(state.jy, state.jm);
+                        const firstG = gregOfJalali(state.jy, state.jm);
+                        const firstCol = (firstG.getUTCDay() + 1) % 7;
+                        const cols = ['ش', 'ی', 'د', 'س', 'چ', 'پ', 'ج'];
+                        let cell = '';
+                        for (let i = 0; i < firstCol; i++) cell += '<span></span>';
+                        for (let d = 1; d <= len; d++) {
+                            const isToday = d === todayJ[2] && state.jy === todayJ[0] && state.jm === todayJ[1];
+                            cell += '<span class="jcal-day' + (isToday ? ' today' : '') + '" data-d="' + d + '">' + toFaD(d) + '</span>';
+                        }
+                        const yFrom = todayJ[0] - 30;
+                        const yTo = todayJ[0] + 20;
+                        let yearCells = '';
+                        for (let y = yTo; y >= yFrom; y--) {
+                            yearCells += '<span class="jcal-year' + (y === state.jy ? ' active' : '') + '" data-y="' + y + '">' + toFaD(y) + '</span>';
+                        }
+                        pop.innerHTML = '<div class="jcal-nav"><button type="button" class="jcal-prev">‹</button><button type="button" class="jcal-title-btn">' + jMonthTitle(state.jy, state.jm) + '</button><button type="button" class="jcal-next">›</button></div>'
+                            + '<div class="jcal-years">' + yearCells + '</div>'
+                            + '<div class="jcal-grid">' + cols.map((c) => '<span class="jcal-head">' + c + '</span>').join('') + cell + '</div>';
+                    };
+
+                    const open = () => {
+                        document.querySelectorAll('#chequeDetailsSection .jcal-pop.open').forEach((p) => { if (p !== pop) p.classList.remove('open', 'show-years'); });
+                        const curM = String(hidden.value || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+                        if (curM) {
+                            const cj = jDateParts(new Date(Date.UTC(Number(curM[1]), Number(curM[2]) - 1, Number(curM[3]))));
+                            state.jy = cj[0];
+                            state.jm = cj[1];
+                        } else {
+                            state.jy = todayJ[0];
+                            state.jm = todayJ[1];
+                        }
+                        build();
+                        state.open = true;
+                        pop.classList.add('open');
+                    };
+
+                    pop.addEventListener('click', (e) => {
+                        const navBtn = e.target.closest('.jcal-prev, .jcal-next');
+                        const day = e.target.closest('.jcal-day');
+                        const titleBtn = e.target.closest('.jcal-title-btn');
+                        const yearBtn = e.target.closest('.jcal-year');
+                        if (yearBtn) {
+                            state.jy = Number(yearBtn.dataset.y);
+                            pop.classList.remove('show-years');
+                            build();
+                            e.stopPropagation();
+                            return;
+                        }
+                        if (titleBtn) {
+                            pop.classList.toggle('show-years');
+                            e.stopPropagation();
+                            return;
+                        }
+                        if (navBtn) {
+                            if (navBtn.classList.contains('jcal-prev')) {
+                                state.jm--;
+                                if (state.jm < 1) { state.jm = 12; state.jy--; }
+                            } else {
+                                state.jm++;
+                                if (state.jm > 12) { state.jm = 1; state.jy++; }
+                            }
+                            build();
+                            e.stopPropagation();
+                            return;
+                        }
+                        if (day) {
+                            const dd = Number(day.dataset.d);
+                            const base = gregOfJalali(state.jy, state.jm);
+                            const sel = new Date(base.getTime() + (dd - 1) * 86400000);
+                            const y = sel.getUTCFullYear();
+                            const m = String(sel.getUTCMonth() + 1).padStart(2, '0');
+                            const d = String(sel.getUTCDate()).padStart(2, '0');
+                            hidden.value = `${y}-${m}-${d}`;
+                            syncDisplay();
+                            close();
+                            hidden.dispatchEvent(new Event('change', { bubbles: true }));
+                            const err = document.getElementById('chequeDatesError');
+                            if (err) err.textContent = '';
+                            e.stopPropagation();
+                        }
+                    });
+
+                    const toggle = (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        if (state.open) close(); else open();
+                    };
+                    show.addEventListener('click', toggle);
+                    if (icon) icon.addEventListener('click', toggle);
+                    syncDisplay();
+                }
+
+                wire('chequeRegisterDateDisplay', 'chequeRegisterDate');
+                wire('chequeDueDateDisplay', 'chequeDueDate');
+
+                document.addEventListener('click', (e) => {
+                    if (e.target.closest('#chequeDetailsSection .jdate-wrap')) return;
+                    document.querySelectorAll('#chequeDetailsSection .jcal-pop.open').forEach((pop) => pop.classList.remove('open', 'show-years'));
+                });
+            }
+
+            function resetCheckoutUiState() {
+                // پاک‌سازی در جای آرایه‌ها؛ ساخت آرایه جدید باعث می‌شود شنونده‌های change
+                // فایل‌ها (که آرایه قدیمی را بسته‌اند) دیگر به لیست فعلی وصل نباشند.
+                selectedReceiptFiles.length = 0;
+                cardCurrentReceiptFiles.length = 0;
+                prevInvoiceReceiptFiles.length = 0;
+                renderReceiptPreview();
+                renderCardCurrentReceiptPreview();
+                renderPrevInvoiceReceiptPreview();
+                clearPrevInvoiceLookupState(true);
+                const panel = document.getElementById('prevInvoicePayPanel');
+                if (panel) panel.style.display = 'none';
+                ['cardCurrentPayAmountInput','chequeRegisterDate','chequeDueDate','chequeRegisterDateDisplay','chequeDueDateDisplay'].forEach(function(id){
+                    const el = document.getElementById(id);
+                    if (el) el.value = '';
+                });
+                ['receiptError','chequeDatesError','cardCurrentPayError','prevInvoiceError','balanceMethodError'].forEach(function(id){
+                    const el = document.getElementById(id);
+                    if (el) el.textContent = '';
+                });
+                document.querySelectorAll('#chequeDetailsSection .jcal-pop.open').forEach((pop) => pop.classList.remove('open', 'show-years'));
+            }
+
+            initChequeJalaliPickers();
+
+            document.getElementById('checkoutBtn')?.addEventListener('click', async function() {
+                if (currentCart.length === 0) {
+                    showToast('سبد خرید شما خالی است!', 'error', 2500);
+                    return;
+                }
+                const btn = this;
+                const original = btn.innerHTML;
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> در حال ثبت سفارش...';
+                try {
+                    if (!getToken()) { redirectToLogin(); return; }
+                    // قبل از محاسبه مبلغ، قیمت سبد را از سرور بگیر تا مبلغ نمایشی
+                    // و مبلغ ثبتشده فاکتور یکسان باشند.
+                    await refreshCartPrices();
+                    const methodKey = selectedPaymentKey();
+                    const payment_method = methodMap[methodKey] || 'ONLINE';
+                    const subtotal = cartSubtotal();
+                    const payableTotal = cartGrandTotal();
+
+                    // پاکسازی خطاها
+                    ['receiptError','chequeDatesError','cardCurrentPayError','prevInvoiceError','balanceMethodError'].forEach(function(id){
+                        const el = document.getElementById(id); if (el) el.textContent = '';
+                    });
+
+                    if (methodKey === 'balance' && !canUseBalanceMethod(payableTotal)) {
+                        const err = document.getElementById('balanceMethodError');
+                        if (err) err.textContent = 'امکان ثبت خرید با «مانده حساب» فقط برای خریدهای بالای ۳,۰۰۰,۰۰۰ تومان وجود دارد.';
+                        showToast('امکان خرید با «مانده حساب» فقط برای خریدهای بالای ۳,۰۰۰,۰۰۰ تومان وجود دارد.', 'error', 5500);
+                        return;
+                    }
+
+                    // اطلاعات چک (تاریخ ثبت و سررسید)
+                    // اعتبارسنجی چک (تاریخ ثبت و سررسید - تقویم شمسی)
+                    if (methodKey === 'cheque') {
+                        const reg = (document.getElementById('chequeRegisterDate')?.value || '').trim();
+                        const due = (document.getElementById('chequeDueDate')?.value || '').trim();
+                        const regDisp = (document.getElementById('chequeRegisterDateDisplay')?.value || '').trim();
+                        const dueDisp = (document.getElementById('chequeDueDateDisplay')?.value || '').trim();
+                        const cErr = document.getElementById('chequeDatesError');
+                        if (!reg || !due || !regDisp || !dueDisp) {
+                            if (cErr) cErr.textContent = 'لطفاً تاریخ ثبت چک و تاریخ سررسید چک را از تقویم شمسی انتخاب کنید.';
+                            document.getElementById('chequeDetailsSection')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            showToast('لطفاً تاریخ ثبت و سررسید چک را انتخاب کنید.', 'error', 4500);
+                            return;
+                        }
+                        if (!/^\d{4}-\d{2}-\d{2}$/.test(reg) || !/^\d{4}-\d{2}-\d{2}$/.test(due)) {
+                            if (cErr) cErr.textContent = 'تاریخ‌های چک نامعتبر است. لطفاً دوباره از تقویم انتخاب کنید.';
+                            document.getElementById('chequeDetailsSection')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            showToast('تاریخ‌های چک نامعتبر است.', 'error', 4500);
+                            return;
+                        }
+                        if (due < reg) {
+                            if (cErr) cErr.textContent = 'تاریخ سررسید چک نمی‌تواند قبل از تاریخ ثبت باشد.';
+                            showToast('تاریخ سررسید چک نامعتبر است.', 'error', 4500);
+                            return;
+                        }
+                    }
+
+                    // رسیدهای نقدی/چکی
+                    if ((methodKey === 'cash' || methodKey === 'cheque') && selectedReceiptFiles.length === 0) {
+                        const err = document.getElementById('receiptError');
+                        if (err) err.textContent = 'بارگذاری تصویر رسید پرداخت الزامی است.';
+                        showToast('بارگذاری تصویر رسید پرداخت برای این روش الزامی است.', 'error', 4500);
+                        return;
+                    }
+
+                    let currentPaymentAmount = null;
+                    let payFull = false;
+                    let hasPrevPaymentRequest = false;
+                    let prevPaymentAmount = 0;
+
+                    // کارت به کارت: پرداخت خرید فعلی + پرداخت اختیاری مانده فاکتور قبلی
+                    if (methodKey === 'card') {
+                        const currAmtRaw = (document.getElementById('cardCurrentPayAmountInput')?.value || '').trim();
+                        const currAmt = currAmtRaw === '' ? NaN : (window.AmountInput ? window.AmountInput.parse(currAmtRaw) : Number(String(currAmtRaw).replace(/[^0-9]/g, '')));
+                        if (Number.isNaN(currAmt) || currAmt < 0) {
+                            const err = document.getElementById('cardCurrentPayError');
+                            if (err) err.textContent = 'مبلغ پرداخت خرید فعلی را وارد کنید.';
+                            showToast('مبلغ پرداخت خرید فعلی را وارد کنید.', 'error', 4500);
+                            return;
+                        }
+                        currentPaymentAmount = Math.floor(currAmt);
+                        if (currentPaymentAmount > payableTotal) currentPaymentAmount = payableTotal;
+
+                        const remainder = payableTotal - currentPaymentAmount;
+                        payFull = currentPaymentAmount >= payableTotal;
+
+                        if (remainder > 0 && payableTotal <= SHOP_MIN_BALANCE) {
+                            const err = document.getElementById('cardCurrentPayError');
+                            if (err) err.textContent = 'برای خریدهای تا سقف ۳,۰۰۰,۰۰۰ تومان باید کل مبلغ فاکتور پرداخت شود.';
+                            showToast('ایجاد مانده حساب برای خرید فعلی فقط در خریدهای بالای ۳,۰۰۰,۰۰۰ تومان مجاز است.', 'error', 5500);
+                            return;
+                        }
+                        if (currentPaymentAmount > 0 && cardCurrentReceiptFiles.length === 0) {
+                            const err = document.getElementById('cardCurrentPayError');
+                            if (err) err.textContent = 'رسید پرداخت خرید فعلی الزامی است.';
+                            showToast('رسید پرداخت خرید فعلی را بارگذاری کنید.', 'error', 4500);
+                            return;
+                        }
+                        if (currentPaymentAmount === 0 && remainder > 0 && payableTotal <= SHOP_MIN_BALANCE) {
+                            const err = document.getElementById('cardCurrentPayError');
+                            if (err) err.textContent = 'امکان ثبت مانده حساب برای این مبلغ خرید وجود ندارد.';
+                            showToast('امکان ثبت مانده حساب برای این مبلغ خرید وجود ندارد.', 'error', 4500);
+                            return;
+                        }
+
+                        // پرداخت مانده فاکتور قبلی (اختیاری)
+                        const prevPanel = document.getElementById('prevInvoicePayPanel');
+                        const prevPanelOpen = prevPanel && prevPanel.style.display !== 'none';
+                        const prevNum = (document.getElementById('prevInvoiceNumberInput')?.value || '').trim();
+                        const prevAmtRaw = (document.getElementById('prevInvoicePayAmountInput')?.value || '').trim();
+                        const prevAmtNum = prevAmtRaw === '' ? 0 : (window.AmountInput ? window.AmountInput.parse(prevAmtRaw) : Number(String(prevAmtRaw).replace(/[^0-9]/g, '')));
+                        hasPrevPaymentRequest = !!(prevPanelOpen && (prevNum || prevAmtNum > 0 || prevInvoiceReceiptFiles.length > 0));
+                        if (hasPrevPaymentRequest) {
+                            if (!selectedPrevInvoice || !selectedPrevInvoice.payable) {
+                                const err = document.getElementById('prevInvoiceError');
+                                if (err) err.textContent = 'ابتدا شماره فاکتور را بررسی کنید و فاکتور قابل پرداخت را انتخاب نمایید.';
+                                showToast('ابتدا فاکتور قبلی را بررسی کنید.', 'error', 4500);
+                                return;
+                            }
+                            const invNumberInput = prevNum;
+                            const invKey = String(selectedPrevInvoice.invoice_number || selectedPrevInvoice.tracking_code || selectedPrevInvoice.id || '');
+                            if (invNumberInput && invKey && invNumberInput !== invKey && invNumberInput !== String(selectedPrevInvoice.id || '')) {
+                                const err = document.getElementById('prevInvoiceError');
+                                if (err) err.textContent = 'شماره فاکتور تغییر کرده است؛ دوباره بررسی کنید.';
+                                showToast('شماره فاکتور تغییر کرده است؛ دوباره بررسی کنید.', 'error', 4500);
+                                return;
+                            }
+                            if (!Number.isFinite(prevAmtNum) || prevAmtNum <= 0) {
+                                const err = document.getElementById('prevInvoiceError');
+                                if (err) err.textContent = 'مبلغ پرداخت مانده فاکتور قبلی را وارد کنید.';
+                                showToast('مبلغ پرداخت مانده فاکتور قبلی را وارد کنید.', 'error', 4500);
+                                return;
+                            }
+                            prevPaymentAmount = Math.floor(prevAmtNum);
+                            const prevRemaining = Number(selectedPrevInvoice.remaining || 0);
+                            if (prevPaymentAmount > prevRemaining) {
+                                const err = document.getElementById('prevInvoiceError');
+                                if (err) err.textContent = 'مبلغ پرداخت بیشتر از مانده این فاکتور است.';
+                                showToast('مبلغ پرداخت بیشتر از مانده این فاکتور است.', 'error', 4500);
+                                return;
+                            }
+                            if (prevInvoiceReceiptFiles.length === 0) {
+                                const err = document.getElementById('prevInvoiceError');
+                                if (err) err.textContent = 'رسید پرداخت مانده فاکتور قبلی الزامی است.';
+                                showToast('رسید پرداخت مانده فاکتور قبلی را بارگذاری کنید.', 'error', 4500);
+                                return;
+                            }
+                        }
+                    }
+
+                    const itemsPayload = await buildOrderItems(currentCart);
+
+                    const form = new FormData();
+                    form.append('payment_method', payment_method);
+                    form.append('items', JSON.stringify(itemsPayload));
+                    if (discountCode) {
+                        form.append('discount_code', discountCode);
+                        form.append('coupon_code', discountCode);
+                    }
+                    if (appliedDiscount > 0) {
+                        form.append('discount_amount', String(appliedDiscount));
+                    }
+                    if (methodKey === 'cheque') {
+                        form.append('check_register_date', (document.getElementById('chequeRegisterDate')?.value || '').trim());
+                        form.append('check_due_date', (document.getElementById('chequeDueDate')?.value || '').trim());
+                    }
+
+                    if (methodKey === 'card') {
+                        form.append('current_payment_amount', String(currentPaymentAmount != null ? currentPaymentAmount : payableTotal));
+                        form.append('pay_full', payFull ? 'true' : 'false');
+                        cardCurrentReceiptFiles.forEach(function (file) {
+                            form.append('receipts', file);
+                        });
+                        if (hasPrevPaymentRequest && selectedPrevInvoice) {
+                            form.append('prev_invoice_number', String(selectedPrevInvoice.invoice_number || selectedPrevInvoice.tracking_code || selectedPrevInvoice.id || ''));
+                            form.append('prev_invoice_id', String(selectedPrevInvoice.id || ''));
+                            form.append('prev_payment_amount', String(prevPaymentAmount));
+                            prevInvoiceReceiptFiles.forEach(function (file) {
+                                form.append('prev_receipts', file);
+                            });
+                        }
+                    } else if (methodKey === 'cash' || methodKey === 'cheque') {
+                        selectedReceiptFiles.forEach(function (file) {
+                            form.append('receipts', file);
+                        });
+                    }
+                    // balance: بدون مبلغ/رسید پرداخت خرید فعلی
+
+                    const res = await apiUpload('orders/create_from_cart/', form);
+
+                    if (res.success) {
+                        currentCart = [];
+                        saveCart(currentCart);
+                        syncServerCart();
+                        resetCheckoutUiState();
+                        renderCart();
+                        if (payment_method === 'ONLINE') {
+                            const paymentId = res.data.payment_id;
+                            if (!paymentId) {
+                                showToast('خطا در ایجاد پرداخت آنلاین. لطفاً با پشتیبانی تماس بگیرید.', 'error', 5000);
+                                return;
+                            }
+                            const pay = await apiCall('payments/' + paymentId + '/init_online/', {
+                                method: 'POST',
+                                body: JSON.stringify({})
+                            });
+                            if (pay.success && pay.data && pay.data.payment_url) {
+                                showToast('در حال انتقال به درگاه پرداخت...', 'info', 2500);
+                                setTimeout(() => { window.location.href = pay.data.payment_url; }, 1200);
+                                return;
+                            }
+                            showToast('خطا در ایجاد لینک پرداخت: ' + ((pay.data && (pay.data.error || pay.data.detail)) || 'خطای درگاه'), 'error', 4000);
+                        } else {
+                            const prevMsg = (res.data && res.data.previous_invoice_payment)
+                                ? ' درخواست پرداخت مانده فاکتور قبلی نیز برای بررسی ثبت شد.'
+                                : '';
+                            showToast(
+                                'خرید شما به شماره فاکتور #' + (res.data.id || '') +
+                                ' برای بررسی ارسال شد. لطفاً منتظر تأیید باشید.' + prevMsg,
+                                'success',
+                                9000
+                            );
+                        }
+                    } else {
+                        if (res.status === 401) {
+                            redirectToLogin();
+                        } else {
+                            showToast('❌ خطا در ثبت سفارش: ' + (apiErrorText(res.data) || 'خطا'), 'error', 5000);
+                        }
+                    }
+                } catch (err) {
+                    showToast('❌ خطا در ارتباط با سرور', 'error', 4000);
+                } finally {
+                    btn.disabled = false;
+                    btn.innerHTML = original;
+                }
+            });
+
+            // ===== محصولات پیشنهادی =====
+            function renderSuggestedProducts() {
+                const grid = document.getElementById('suggestedGrid');
+                if (!grid) return;
+
+                const cartIds = currentCart.map(item => item.id);
+                let suggested = allProducts.filter(p => !cartIds.includes(p.id));
+
+                if (suggested.length < 4) {
+                    const available = allProducts.filter(p => !cartIds.includes(p.id));
+                    suggested = available;
+                }
+
+                suggested = suggested.slice(0, 4);
+
+                if (suggested.length === 0) {
+                    grid.innerHTML = '<p style="color:var(--text-gray);text-align:center;grid-column:1/-1;">همه محصولات در سبد خرید شما هستند!</p>';
+                    return;
+                }
+
+                grid.innerHTML = suggested.map(p => {
+                    const pid = (window.ZamaniProductMap && ZamaniProductMap.catalogIdFor(p)) || p.catalogId || p.id;
+                    const availability = window.__priceAvailabilityById || {};
+                    const unavailable = Object.prototype.hasOwnProperty.call(availability, pid) && availability[pid] === false;
+                    return `
+                    <div class="suggested-item" data-id="${p.id}">
+                        <img src="${p.image}" alt="${p.name}" onerror="this.src='https://placehold.co/180x140/2a2a2a/D4A017?text=Zamani'">
+                        <div class="suggested-item-info">
+                            <div class="suggested-item-name">${p.name}</div>
+                            <div class="suggested-item-price"${unavailable ? ' style="color:#e74c3c;font-weight:700;"' : ''}>${unavailable ? 'ناموجود' : formatPrice(parsePrice(p.newPrice))}</div>
+                            <button class="suggested-add-btn" data-id="${p.id}"${unavailable ? ' disabled style="opacity:.5;cursor:not-allowed;"' : ''}>
+                                <i class="fas fa-plus"></i> افزودن
+                            </button>
+                        </div>
+                    </div>`;
+                }).join('');
+
+                grid.querySelectorAll('.suggested-add-btn').forEach(btn => {
+                    btn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        if (this.disabled) return;
+                        const productId = parseInt(this.getAttribute('data-id'));
+                        const product = allProducts.find(p => p.id === productId);
+                        if (product) {
+                            const existing = currentCart.findIndex(item => item.id === productId && item.type === 'package');
+                            if (existing !== -1) {
+                                currentCart[existing].quantity += 1;
+                            } else {
+                                currentCart.push({
+                                    id: product.id,
+                                    name: product.name,
+                                    type: 'package',
+                                    quantity: 1,
+                                    price: product.newPrice,
+                                    image: product.image,
+                                    originalPrice: product.oldPrice
+                                });
+                            }
+                            saveCart(currentCart);
+                            renderCart();
+                            showToast(`${product.name} به سبد خرید اضافه شد`, 'success', 2500);
+                        }
+                    });
+                });
+
+                grid.querySelectorAll('.suggested-item').forEach(item => {
+                    item.addEventListener('click', function() {
+                        showToast('برای مشاهده جزئیات محصول، از بخش محصولات استفاده کنید', 'info', 2500);
+                    });
+                });
+            }
+
+            // ===== بارگذاری اولیه =====
+            renderCart();
+
+            // ===== Event: تغییر سبد خرید از صفحه دیگر =====
+            window.addEventListener('storage', function(e) {
+                if (e.key === 'zamaniCart') {
+                    currentCart = getCart();
+                    renderCart();
+                }
+            });
+
+        })();
+    </script>
+
+</body>
+</html>

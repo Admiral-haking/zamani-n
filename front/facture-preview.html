@@ -1,0 +1,109 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پیش‌نمایش فاکتور فروش</title>
+<style>
+    @page { size: A5 portrait; margin: 3mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Tahoma, "Segoe UI", Arial, sans-serif; color: #1a1a1a; background: #fff; padding: 3px; font-size: 10.5px; line-height: 1.3; }
+    .invoice { width: 100%; max-width: 148mm; margin: 0 auto; border: 1.5px solid #1f3864; background: #fff; }
+    .invoice-header { text-align: center; padding: 4px 6px 3px; background: #f7f9fc; border-bottom: 1.5px solid #f5c518; }
+    .invoice-header .logo { height: 34px; max-width: 110px; object-fit: contain; }
+    .brand-name { font-size: 15px; font-weight: 800; color: #1f3864; letter-spacing: .5px; margin-top: 1px; }
+    .head-strip { display: flex; justify-content: space-between; align-items: center; gap: 6px; background: #1f3864; color: #fff; padding: 5px 8px; font-size: 11px; flex-wrap: nowrap; }
+    .head-strip .side { font-size: 10.5px; line-height: 1.5; white-space: nowrap; }
+    .head-strip .side b { font-size: 12.5px; font-weight: 800; color: #ffe27a; }
+    .head-strip .doc-title { background: #f5c518; color: #111; font-weight: 800; font-size: 11.5px; padding: 2px 10px; border-radius: 3px; white-space: nowrap; }
+    .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 1px 10px; padding: 5px 8px; font-size: 10.5px; border-bottom: 1.5px solid #e6e8ee; }
+    .meta-item { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; padding: 1.5px 0; border-bottom: 1px dotted #e1e5ec; min-width: 0; }
+    .meta-item .k { color: #1f3864; font-weight: 700; white-space: nowrap; }
+    .meta-item .v { color: #222; text-align: left; min-width: 0; word-break: break-word; }
+    .table-wrap { width: 100%; overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; }
+    .items th { background: #1f3864; color: #fff; padding: 3px 3px; font-size: 10px; border: 1px solid #1f3864; white-space: nowrap; }
+    .items td { padding: 2.5px 3px; font-size: 10px; border: 1px solid #33415e; vertical-align: middle; }
+    .items tbody tr:nth-child(even) td { background: #f5f7fb; }
+    .num, .val { white-space: nowrap; direction: ltr; unicode-bidi: isolate; text-align: left; font-variant-numeric: tabular-nums; }
+    .money { display: inline-flex; align-items: baseline; gap: 3px; direction: ltr; unicode-bidi: isolate; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .money .amt { font-weight: 600; }
+    .money .cur { font-size: 9px; color: #555; }
+    .totals { width: 62%; margin-right: auto; margin-top: 5px; border: 1px solid #33415e; }
+    .totals td { padding: 3px 6px; font-size: 10.5px; border: 1px solid #33415e; }
+    .totals .final { background: #fff3cd; font-weight: bold; font-size: 11.5px; }
+    .sign { display: flex; justify-content: space-between; gap: 14px; margin-top: 10px; padding: 0 10px; font-size: 10.5px; color: #333; }
+    .sign .box { text-align: center; width: 44%; border-top: 1.5px solid #444; padding-top: 3px; font-weight: bold; }
+    .terms { margin: 6px 8px 0; padding: 5px 7px; border: 1px dashed #1f3864; background: #f8fafd; font-size: 9.5px; line-height: 1.55; }
+    .terms .card { font-weight: 700; color: #1f3864; font-size: 10px; }
+    .terms .legal { color: #333; text-align: justify; margin-top: 3px; }
+    .terms .thanks { text-align: center; font-weight: 700; color: #1f3864; margin-top: 3px; }
+    .btn-print { display: block; margin: 8px auto; padding: 6px 16px; font-size: 12px; cursor: pointer; background: #1f3864; color: #fff; border: none; border-radius: 6px; }
+    @media print { .btn-print { display: none !important; } * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } html, body { width: auto !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; } .invoice { max-width: 100% !important; width: 100% !important; border-width: 1px; page-break-inside: auto; overflow: visible !important; } .table-wrap { overflow: visible !important; } table { width: 100% !important; max-width: 100% !important; table-layout: fixed !important; } td, th { overflow-wrap: break-word; word-break: break-word; } .num, .val, .money { white-space: nowrap !important; word-break: normal !important; overflow-wrap: normal !important; } thead { display: table-header-group; } tfoot { display: table-footer-group; } tr, .totals, .terms, .sign, .meta-item { page-break-inside: avoid; page-break-after: auto; } .items th { font-size: 9px !important; padding: 2px 2px !important; } .items td { font-size: 9px !important; padding: 2px 2px !important; } .totals td { font-size: 9.5px !important; padding: 2px 5px !important; } .terms { font-size: 9px !important; } }
+</style>
+</head>
+<body>
+    <button class="btn-print" onclick="window.print()">چاپ فاکتور</button>
+    <div class="invoice">
+        <div class="invoice-header">
+            <img src="image/sarfactor.jpg" alt="لوگو فاکتور" class="logo"
+                 onerror="this.onerror=null;var d=this.dataset;if(!d.f){d.f=1;this.src='image/logo.jpg';}if(!d.s){d.s=1;this.src='image/log/logo.jpg';}">
+            <div class="brand-name">پخش زمانی</div>
+        </div>
+        <div class="head-strip">
+            <div class="side" style="text-align:right;">شماره فاکتور: <b dir="ltr">#۱۲</b></div>
+            <div class="doc-title">فاکتور فروش</div>
+            <div class="side" style="text-align:left;">زمان چاپ: <b>۱۴۰۵/۰۸/۲۹ - ۱۲:۰۰</b></div>
+        </div>
+        <div class="meta">
+            <div class="meta-item"><span class="k">نام مشتری:</span><span class="v">مشتری نمونه</span></div>
+            <div class="meta-item"><span class="k">کد پیگیری:</span><span class="v" dir="ltr">TRK-21-59D4E6</span></div>
+            <div class="meta-item"><span class="k">روش پرداخت:</span><span class="v">کارت به کارت</span></div>
+            <div class="meta-item"><span class="k">وضعیت:</span><span class="v">تأیید شده</span></div>
+        </div>
+        <div class="table-wrap">
+        <table class="items">
+            <thead>
+                <tr>
+                    <th style="width:6%;">ردیف</th>
+                    <th>نام کالا</th>
+                    <th style="width:12%;">نوع بسته</th>
+                    <th style="width:10%;">تعداد</th>
+                    <th style="width:18%;">قیمت واحد</th>
+                    <th style="width:14%;">تخفیف</th>
+                    <th style="width:18%;">قیمت کل</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="text-align:center;">۱</td>
+                    <td>نان تافتون</td>
+                    <td style="text-align:center;">بسته</td>
+                    <td style="text-align:center;">۵</td>
+                    <td class="num"><span class="money"><span class="cur">تومان</span><span class="amt">۷۰,۰۰۰</span></span></td>
+                    <td class="num"><span class="money"><span class="cur">تومان</span><span class="amt">۰</span></span></td>
+                    <td class="num"><span class="money"><span class="cur">تومان</span><span class="amt">۳۵۰,۰۰۰</span></span></td>
+                </tr>
+            </tbody>
+        </table>
+        </div>
+        <table class="totals">
+            <tr><td>جمع کل:</td><td class="val"><span class="money"><span class="cur">تومان</span><span class="amt">۳۵۰,۰۰۰</span></span></td></tr>
+            <tr><td>تخفیف کل:</td><td class="val"><span class="money"><span class="cur">تومان</span><span class="amt">۰</span></span></td></tr>
+            <tr><td>پرداختی جدید:</td><td class="val"><span class="money"><span class="cur">تومان</span><span class="amt">۳۵۰,۰۰۰</span></span></td></tr>
+            <tr><td style="color:#d35400;font-weight:600;">مانده بدهی این خرید:</td><td class="val" style="color:#d35400;font-weight:600;"><span class="money"><span class="cur">تومان</span><span class="amt">۰</span></span></td></tr>
+            <tr class="final"><td style="color:#c0392b;font-weight:bold;">مانده حساب کل (جمع کل بدهی ها):</td><td class="val final" style="color:#c0392b;font-weight:bold;"><span class="money"><span class="cur">تومان</span><span class="amt">۰</span></span></td></tr>
+        </table>
+        <div class="sign">
+            <div class="box">امضای خریدار</div>
+            <div class="box">امضا و مهر فروشنده</div>
+        </div>
+        <div class="terms">
+            <div class="card">شماره کارت: <span dir="ltr">۵۰۴۱۷۲۱۰۵۶۹۷۲۳۸۴</span> - محسن زمانی (بانک رسالت)</div>
+            <div class="card">شماره شبا: <span dir="ltr">۴۰۰۷۰۰۰۰۱۰۰۰۱۱۶۱۲۴۳۲۹۰۰۱</span> - محسن زمانی (بانک رسالت)</div>
+            <div class="legal">این فاکتور پس از امضاء اینجانب یا نماینده ام سند تجاری تلقی شده و اجناس این فاکتور را صحیح و سالم تحویل گرفته و متعهد به پرداخت کل مانده حساب می باشم</div>
+            <div class="thanks">باتشکر از شما ، پخش زمانی</div>
+        </div>
+    </div>
+</body>
+</html>
