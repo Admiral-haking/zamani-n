@@ -243,8 +243,13 @@ DATABASES = {
 database_url = (
     os.environ.get('DATABASE_URL')
     or os.environ.get('DATABASE_URL_UNPOOLED')
+    or os.environ.get('ZAMANI_DATABASE_URL')
+    or os.environ.get('ZAMANI_DATABASE_URL_UNPOOLED')
     or os.environ.get('STORAGE_DATABASE_URL')
     or os.environ.get('STORAGE_DATABASE_URL_UNPOOLED')
+    or os.environ.get('ZAMANI_POSTGRES_URL')
+    or os.environ.get('ZAMANI_POSTGRES_URL_NON_POOLING')
+    or os.environ.get('ZAMANI_POSTGRES_PRISMA_URL')
     or os.environ.get('STORAGE_POSTGRES_URL')
     or os.environ.get('STORAGE_POSTGRES_URL_NON_POOLING')
     or os.environ.get('STORAGE_POSTGRES_PRISMA_URL')

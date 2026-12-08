@@ -4,7 +4,7 @@
     "zamaniburger-api": {
       "root": "backend",
       "framework": "django",
-      "buildCommand": "pip install --upgrade pip && pip install -r requirements.txt && python manage.py collectstatic --noinput && DATABASE_URL=\"${STORAGE_DATABASE_URL_UNPOOLED:-${DATABASE_URL_UNPOOLED:-${STORAGE_POSTGRES_URL_NON_POOLING:-${STORAGE_POSTGRES_URL:-${STORAGE_DATABASE_URL:-${DATABASE_URL}}}}}}\" python manage.py migrate --noinput"
+      "buildCommand": "pip install --upgrade pip && pip install -r requirements.txt && python manage.py collectstatic --noinput && DATABASE_URL=\"${ZAMANI_POSTGRES_URL_NON_POOLING:-${ZAMANI_POSTGRES_URL:-${ZAMANI_DATABASE_URL:-${STORAGE_DATABASE_URL_UNPOOLED:-${DATABASE_URL_UNPOOLED:-${DATABASE_URL}}}}}}\" python manage.py migrate --noinput"
     },
     "frontend": {
       "root": "front",
