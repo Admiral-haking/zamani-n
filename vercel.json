@@ -4,7 +4,7 @@
     "zamaniburger-api": {
       "root": "backend",
       "framework": "django",
-      "buildCommand": "pip install --upgrade pip && pip install -r requirements.txt && python manage.py collectstatic --noinput && test -n \"$DATABASE_URL\" || (echo 'DATABASE_URL is required for migrations' && exit 1) && python -c \"from urllib.parse import urlparse; import os; u=urlparse(os.environ['DATABASE_URL']); print('Migration database:', u.hostname, u.path)\" && python manage.py migrate --noinput"
+      "buildCommand": "pip install --upgrade pip && pip install -r requirements.txt && python manage.py collectstatic --noinput && test -n \"$DATABASE_URL\" || { echo 'DATABASE_URL is required for migrations'; exit 1; }; python -c \"from urllib.parse import urlparse; import os; u=urlparse(os.environ['DATABASE_URL']); print('Migration database:', u.hostname, u.path)\" && python manage.py migrate --noinput"
     },
     "frontend": {
       "root": "front",
