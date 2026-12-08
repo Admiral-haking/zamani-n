@@ -36,7 +36,11 @@ _load_env_file(BASE_DIR / '.env')
 # SECURITY
 # --------------------------------------------------
 
-SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', '').strip()
+SECRET_KEY = (
+    os.environ.get('DJANGO_SECRET_KEY')
+    or os.environ.get('SECRET_KEY')
+    or ''
+).strip()
 if not SECRET_KEY:
     if os.environ.get('VERCEL') or os.environ.get('DJANGO_DEBUG', '').lower() == 'false':
         raise RuntimeError('DJANGO_SECRET_KEY must be configured in production')
